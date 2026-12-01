@@ -1,8 +1,8 @@
 ﻿import { caseStatuses } from '../caseStatuses.js'
 import '../css/CaseCard.css'
 
-// Viser en sak med status, meldinger og eventuelle administratorknapper.
-function CaseCard({ item, adminActions, busy }) {
+// Viser samtalen og meldingsskjemaet for begge roller.
+function CaseCard({ item, adminActions, onSendMessage, busy }) {
     // Saks-ID-en kobler etiketten til riktig felt når flere kort vises.
     const messageFieldId = `message-${item.id}`
 
@@ -24,7 +24,7 @@ function CaseCard({ item, adminActions, busy }) {
         const form = event.currentTarget
         const message = new FormData(form).get('message')
 
-        if (await adminActions.onSendMessage(item.id, message)) {
+        if (await onSendMessage(item.id, message)) {
             form.reset()
         }
     }
@@ -41,7 +41,7 @@ function CaseCard({ item, adminActions, busy }) {
 
             {item.messages.length > 0 && (
                 <section>
-                    <h4>Meldinger fra brukerstøtte</h4>
+                    <h4>Meldinger i saken</h4>
                     {item.messages.map(message => {
                         // SQLite lagrer tidspunktet i UTC. Nettleseren viser lokal tid.
                         const date = new Date(message.created_at.replace(' ', 'T') + 'Z')
@@ -56,30 +56,30 @@ function CaseCard({ item, adminActions, busy }) {
                 </section>
             )}
 
-            {/* Viser saksbehandling for brukerstøtte. */}
+            {/* Redigering, statusendring og sletting er forbeholdt brukerstøtte. */}
             {adminActions && (
-                <>
-                    <div className="case-actions">
-                        <button type="button" disabled={busy} onClick={() => adminActions.onEdit(item)}>
-                            Rediger sak
-                        </button>
-                        <label>
-                            Status{' '}
-                            <select disabled={busy} value={item.status} onChange={handleChangeStatus}>
-                                {caseStatuses.map(status => <option key={status}>{status}</option>)}
-                            </select>
-                        </label>
-                        <button type="button" disabled={busy} onClick={handleRemove}>
-                            Slett sak
-                        </button>
-                    </div>
-                    <form className="case-message-form" onSubmit={handleSendMessage}>
-                        <label htmlFor={messageFieldId}>Melding til sakseier</label>
-                        <textarea id={messageFieldId} name="message" maxLength={5000} required />
-                        <button disabled={busy}>Send melding</button>
-                    </form>
-                </>
+                <div className="case-actions">
+                    <button type="button" disabled={busy} onClick={() => adminActions.onEdit(item)}>
+                        Rediger sak
+                    </button>
+                    <label>
+                        Status{' '}
+                        <select disabled={busy} value={item.status} onChange={handleChangeStatus}>
+                            {caseStatuses.map(status => <option key={status}>{status}</option>)}
+                        </select>
+                    </label>
+                    <button type="button" disabled={busy} onClick={handleRemove}>
+                        Slett sak
+                    </button>
+                </div>
             )}
+            <form className="case-message-form" onSubmit={handleSendMessage}>
+                <label htmlFor={messageFieldId}>
+                    {adminActions ? 'Melding til sakseier' : 'Melding til brukerstøtte'}
+                </label>
+                <textarea id={messageFieldId} name="message" maxLength={5000} required disabled={busy} />
+                <button disabled={busy}>Send melding</button>
+            </form>
         </article>
     )
 }

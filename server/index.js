@@ -9,6 +9,7 @@ import { caseStatuses } from '../src/caseStatuses.js'
 
 // I produksjon leveres filene fra Vite-bygget.
 const dist = resolve('dist')
+const supportAuthor = 'support@network'
 const contentTypes = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
     '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png'
@@ -93,15 +94,22 @@ function getCase(id) {
     return item
 }
 
-function listCases(response, browserOwner, isAdmin) {
+// Bruk visningsnavn for nettlesereiere slik at eiernøkkelen blir på serveren.
+const messageFields = `id, CASE
+    WHEN author LIKE 'browser-%' THEN 'Sakseier'
+    WHEN author = '${supportAuthor}' THEN 'Brukerstøtte'
+    ELSE author
+END AS author, body, created_at`
+
+function listCases(response, owner, isAdmin) {
     // Avgrenser både saker og tilhørende meldinger før responsen sendes.
-    if (!isAdmin && !browserOwner) return send(response, 200, [])
+    if (!isAdmin && !owner) return send(response, 200, [])
 
     const items = isAdmin
         ? db.prepare('SELECT id, title, description, status FROM cases ORDER BY id DESC').all()
-        : db.prepare('SELECT id, title, description, status FROM cases WHERE owner = ? ORDER BY id DESC').all(browserOwner)
+        : db.prepare('SELECT id, title, description, status FROM cases WHERE owner = ? ORDER BY id DESC').all(owner)
     // Meldinger legges på hver synlig sak i innsettingsrekkefølge.
-    const messages = db.prepare('SELECT id, author, body, created_at FROM messages WHERE case_id = ? ORDER BY id')
+    const messages = db.prepare(`SELECT ${messageFields} FROM messages WHERE case_id = ? ORDER BY id`)
     return send(response, 200, items.map(item => ({ ...item, messages: messages.all(item.id) })))
 }
 
@@ -118,14 +126,16 @@ function createCase(response, body, owner) {
     return send(response, 201, { ...getCase(lastInsertRowid), messages: [] })
 }
 
-// Lagrer meldingen med avsender og tidspunkt.
-function addMessage(response, id, body, owner) {
+// Sakseierens konto finnes allerede. Oppretter brukerstøttens avsenderkonto ved behov.
+function addMessage(response, id, body, author) {
     const message = requiredText(body.message, 5000)
-    db.prepare("INSERT OR IGNORE INTO accounts (username, password, role) VALUES (?, '', 'admin')")
-        .run(owner)
+    if (author === supportAuthor) {
+        db.prepare("INSERT OR IGNORE INTO accounts (username, password, role) VALUES (?, '', 'admin')")
+            .run(author)
+    }
     const { lastInsertRowid } = db.prepare('INSERT INTO messages (case_id, author, body) VALUES (?, ?, ?)')
-        .run(id, owner, message)
-    return send(response, 201, db.prepare('SELECT id, author, body, created_at FROM messages WHERE id = ?').get(lastInsertRowid))
+        .run(id, author, message)
+    return send(response, 201, db.prepare(`SELECT ${messageFields} FROM messages WHERE id = ?`).get(lastInsertRowid))
 }
 
 // Beholder verdiene for felter som mangler i forespørselen.
@@ -158,7 +168,7 @@ async function handleApi(request, response, path, dev) {
     }
 
     if (path === '/api/cases' && method === 'POST') {
-        const owner = isAdmin ? 'support@network' : browserOwner(request, response, dev)
+        const owner = isAdmin ? supportAuthor : browserOwner(request, response, dev)
         return createCase(response, body, owner)
     }
 
@@ -166,16 +176,26 @@ async function handleApi(request, response, path, dev) {
     const match = /^\/api\/cases\/(\d+)(\/messages)?$/.exec(path)
     if (!match) fail(404, 'Endepunktet finnes ikke.')
 
-    // Sjekk rollen før saksoppslag, slik at brukere ikke kan teste om saks-ID-en finnes.
-    if (!isAdmin) fail(403, 'Handlingen krever administratortilgang.')
-
     const [, caseId, messagePath] = match
+    const sendingMessage = method === 'POST' && Boolean(messagePath)
+    // Sakseiere kan sende meldinger. Øvrige handlinger krever administratortilgang.
+    if (!isAdmin && !sendingMessage) fail(403, 'Handlingen krever administratortilgang.')
+
     const id = Number(caseId)
     if (!Number.isSafeInteger(id)) fail(404, 'Saken finnes ikke.')
 
+    if (!isAdmin) {
+        // Bruk samme svar for andres saker og saker som ikke finnes.
+        const owner = browserOwner(request)
+        if (!owner || !db.prepare('SELECT 1 FROM cases WHERE id = ? AND owner = ?').get(id, owner)) {
+            fail(404, 'Saken finnes ikke.')
+        }
+        return addMessage(response, id, body, owner)
+    }
+
     const item = getCase(id)
-    if (method === 'POST' && messagePath) {
-        return addMessage(response, id, body, 'support@network')
+    if (sendingMessage) {
+        return addMessage(response, id, body, supportAuthor)
     }
     if (method === 'PATCH' && !messagePath) {
         return updateCase(response, item, body)

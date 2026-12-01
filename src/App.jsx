@@ -106,7 +106,7 @@ function App() {
         })
     }
 
-    // Legger den lagrede meldingen til i riktig sak.
+    // Begge roller bruker samme innsending. Legger meldingen til etter at serveren har lagret den.
     function handleSendMessage(id, message) {
         return runAction(async () => {
             const sentMessage = await caseRepository.sendMessage(id, message)
@@ -125,8 +125,7 @@ function App() {
     const adminActions = isAdmin ? {
         onEdit: setEditingCase,
         onChangeStatus: handleChangeStatus,
-        onRemove: handleRemoveCase,
-        onSendMessage: handleSendMessage
+        onRemove: handleRemoveCase
     } : null
 
     return (
@@ -156,7 +155,12 @@ function App() {
                         <h2>{isAdmin ? 'Saksoversikt' : 'Mine saker'}</h2>
                         <button type="button" disabled={busy} onClick={handleRefreshCases}>Oppdater saksoversikt</button>
                         <CaseFilter filter={filter} setFilter={setFilter} />
-                        <CaseList cases={filteredCases} adminActions={adminActions} busy={busy} />
+                        <CaseList
+                            cases={filteredCases}
+                            adminActions={adminActions}
+                            onSendMessage={handleSendMessage}
+                            busy={busy}
+                        />
                     </>
                 )}
             </main>
