@@ -1,0 +1,11 @@
+﻿/* Setter farger og avstand i bunnteksten. */
+.footer {
+    background-color: #145438;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.footer p {
+    margin: 5px;
+}

@@ -1,0 +1,33 @@
+﻿/* Gir hver sak en hvit boks med kant og innvendig luft. */
+.case-card {
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    padding: 20px;
+    overflow-wrap: anywhere;
+}
+
+.case-card h3 {
+    color: #145438;
+}
+
+/* Lar saksknappene gå over flere linjer når plassen er knapp. */
+.case-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.case-actions button {
+    padding: 10px 15px;
+    background-color: white;
+    color: #145438;
+    border: 1px solid #145438;
+    border-radius: 5px;
+}
+
+.case-actions button:hover {
+    background-color: #145438;
+    color: white;
+}

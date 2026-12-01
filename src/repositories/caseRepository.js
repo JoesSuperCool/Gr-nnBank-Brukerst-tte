@@ -1,0 +1,31 @@
+﻿// Sender forespørsler til API-et og leser JSON-svaret.
+async function request(path, method = 'GET', body) {
+    const response = await fetch('/api' + path, {
+        method,
+        headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+        body: body === undefined ? undefined : JSON.stringify(body)
+    })
+
+    // Leser svaret og viser eventuelle serverfeil i appen.
+    if (!response.headers.get('Content-Type')?.includes('application/json')) {
+        throw new Error('Fikk ikke svar fra saksserveren. Prøv å laste siden på nytt.')
+    }
+
+    const data = await response.json()
+    if (!response.ok) {
+        throw Object.assign(new Error(data.message), { status: response.status })
+    }
+    return data
+}
+
+// Samler API-kallene som appen bruker til tilgang og saksbehandling.
+export default {
+    getAccess: () => request('/access'),
+
+    // Saker og meldinger.
+    getCases: () => request('/cases'),
+    create: (fields) => request('/cases', 'POST', fields),
+    update: (id, fields) => request(`/cases/${id}`, 'PATCH', fields),
+    remove: (id) => request(`/cases/${id}`, 'DELETE', {}),
+    sendMessage: (id, message) => request(`/cases/${id}/messages`, 'POST', { message })
+}

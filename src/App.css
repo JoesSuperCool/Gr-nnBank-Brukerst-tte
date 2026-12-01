@@ -1,0 +1,34 @@
+﻿/* Sørger for at footeren ligger nederst på siden. */
+
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Begrenser bredden på hovedinnholdet. */
+.main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+    flex: 1;
+}
+
+/* Plasserer meldingsfeltene under hverandre. */
+.case-message-form {
+    display: grid;
+    justify-items: start;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.case-message-form textarea {
+    width: 100%;
+    min-height: 4rem;
+}
+
+/* Beholder linjeskift og bryter lange ord. */
+.case-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

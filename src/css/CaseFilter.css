@@ -1,0 +1,23 @@
+﻿/* Ordner statusfiltrene i en rad. */
+.case-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Setter utseendet til filterknappene. */
+.case-filter button {
+    background-color: white;
+    color: #145438;
+    border: 1px solid #145438;
+    border-radius: 5px;
+    padding: 10px 15px;
+}
+
+/* Gir den valgte filterknappen en annen farge. */
+
+.case-filter .active {
+    background-color: #145438;
+    color: white;
+}

@@ -1,0 +1,39 @@
+﻿/* Gir skjemaet en egen boks med luft mellom feltene. */
+.case-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.case-form h2 {
+    margin-top: 0;
+}
+
+.case-form input,
+.case-form textarea {
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+}
+
+.case-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.case-form button {
+    background-color: #145438;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 12px;
+}
+
+.case-form button:hover {
+    background-color: #287a50;
+}

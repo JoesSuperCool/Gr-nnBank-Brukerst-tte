@@ -1,0 +1,56 @@
+The application is going to be hosted on a webserver with the IP 192.168.20.3 in a subnet 192.168.20.0/28.
+There are two VMs with access to the application, and with different permissions. 
+Users on a different subnet, 192.168.10.0, DHCP scope: 192.168.10.3 - 192.168.10.53, and admins on the same subnet as the webserver, DHCP scope: 192.168.10.4 - 192.168.10.14.
+The users are supposed to be able to create tickets / cases, not edit or change them in any way, or see other tickets that aren't their own. 
+The admins are supposed to be able to open communications with the user, change the state of the case, remove case, etc. 
+The case-database will be stored in the webserver. 
+
+
+Original oppgaven for referanse: 
+
+
+Forberedelsesdel mandag 30/11 kl. 10:00 – onsdag 2/12 kl. 16:00
+
+GrønnBank AS er en bank som åpner et nytt lokale i Ski. De ønsker hjelp med planlegging og oppsett av nødvendige IT tjenester og de ønsker å ha utviklet en ny løsning som erstatter deres gamle brukerstøtte system. Det nye systemet skal gi muligheten for ansatte på support avdelingen til å administrere saker. Av sikkerhetsmessige grunner er det ett krav at brukere (klienter) er på ett annet IP-segment enn der server(e)/brukerstøttesystem er plassert. Videre er det ett krav at utviklerne har en egen klient på samme nett som server(e)/brukerstøttesystem.
+
+Der det er nødvendig tar du egne forutsetninger.
+
+Oppgave 1
+
+Lag en plan for utrulling av driftsarkitekturen og brukerstøttesystemet. (f.eks, skisse, IP plan, navnestandard)
+
+Oppgave 2
+
+Etabler det tekniske miljøet basert på virtuelle maskiner. Planen skal følges. Installasjonen dokumenters fortløpende for målgruppe "IT konsulenter"
+
+
+Oppgave 3
+
+Du skal utvikle, installere og sette opp et brukerstøttesystem der de som jobber på brukerstøtteavdelingen kan se en oversikt over saker, opprette nye saker og endre eller avslutte eksisterende saker. Installasjonen dokumenters fortløpende for målgruppe "IT konsulenter" og koden skal inneholde kommentarer.
+
+Oppgave 4
+
+Tegn en skisse og beskriv saksflyten fra en sak blir registrert og til den avsluttes.
+
+
+
+
+
+
+
+
+
+Vurderingskriterier
+
+
+Område Lav måloppnåelse ( 1-2 ) Middels måloppnåelse ( 3-4) Høy Måloppnåelse ( 5-6)
+
+Bruk av faglig korrekte ord –
+
+begreper. Bruker få fagbegreper, eller bruker dem feil. Viser begrenset forståelse for begrepenes betydning. Bruker relevante fagbegreper i hovedsak korrekt. Viser forståelse for sentrale begreper og kan forklare dem enkelt. Bruker et variert og presist fagspråk. Fagbegrepene brukes korrekt og naturlig i forklaringer, drøftinger og argumentasjon.
+
+Teknisk installasjon og
+
+dokumentasjon. Løsningen fungerer delvis. Små feil i konfigurering eller dokumentasjon. Løsningen fungerer som forventet. Oppsett, testing og dokumentasjon er gjennomført tilfredsstillende. Løsningen fungerer optimalt. Arbeidet er selvstendig, godt begrunnet, sikkert konfigurert og grundig dokumentert. Eleven viser god helhetsforståelse av løsningen og kan forklare- feilsøke den.
+
+Faglig Innhold Forklarer alle de grunnleggende temaer, men har noen feil eller mangler. Viser noe begrenset forståelse for begrepene. Forklarer alle grunnleggende temaer riktig og viser god forståelse av sentrale begreper. Forklarer både grunnleggende og avanserte temaer på en presist og grundig måte. Viser svært god forståelse og sammenheng mellom begrepene.

@@ -1,0 +1,14 @@
+﻿/* Setter farger og avstand i toppteksten. */
+.header {
+    background-color: #145438;
+    color: white;
+    padding: 25px 5%;
+}
+
+.header h1 {
+    margin: 0;
+}
+
+.header p {
+    margin: 8px 0 0;
+}

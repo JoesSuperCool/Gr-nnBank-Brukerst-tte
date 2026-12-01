@@ -1,0 +1,26 @@
+﻿/* Globale innstillinger for hele nettsiden. */
+
+/* Regner kant og innvendig luft som del av elementets bredde. */
+* {
+    box-sizing: border-box;
+}
+
+/* Setter grunnfarger og skrifttype. */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f3f5f4;
+    color: #202b25;
+}
+
+/* Gir skjemafeltene samme skrifttype som resten av siden. */
+button,
+input,
+textarea {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+button {
+    cursor: pointer;
+}

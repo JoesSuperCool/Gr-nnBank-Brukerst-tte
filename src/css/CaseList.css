@@ -1,0 +1,8 @@
+﻿/* Plasserer sakene under hverandre. */
+
+/* Legger saksboksene i en liste med avstand mellom dem. */
+.case-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}

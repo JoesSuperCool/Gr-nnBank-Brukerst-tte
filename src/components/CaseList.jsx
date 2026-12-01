@@ -1,0 +1,14 @@
+﻿import CaseCard from './CaseCard.jsx'
+import '../css/CaseList.css'
+
+// Viser én saksboks per sak og en melding hvis listen er tom.
+function CaseList({ cases, adminActions, busy }) {
+    return (
+        <section className="case-list">
+            {cases.length === 0 && <p>Ingen saker å vise.</p>}
+            {cases.map(item => <CaseCard key={item.id} item={item} adminActions={adminActions} busy={busy} />)}
+        </section>
+    )
+}
+
+export default CaseList
