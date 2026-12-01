@@ -100,6 +100,7 @@ function listCases(response, browserOwner, isAdmin) {
     const items = isAdmin
         ? db.prepare('SELECT id, title, description, status FROM cases ORDER BY id DESC').all()
         : db.prepare('SELECT id, title, description, status FROM cases WHERE owner = ? ORDER BY id DESC').all(browserOwner)
+    // Meldinger legges på hver synlig sak i innsettingsrekkefølge.
     const messages = db.prepare('SELECT id, author, body, created_at FROM messages WHERE case_id = ? ORDER BY id')
     return send(response, 200, items.map(item => ({ ...item, messages: messages.all(item.id) })))
 }
@@ -113,6 +114,7 @@ function createCase(response, body, owner) {
         .run(owner)
     const { lastInsertRowid } = db.prepare('INSERT INTO cases (owner, title, description) VALUES (?, ?, ?)')
         .run(owner, title, description)
+    // Leser tilbake saks-ID og standardstatus fra databasen.
     return send(response, 201, { ...getCase(lastInsertRowid), messages: [] })
 }
 
@@ -140,7 +142,7 @@ function updateCase(response, item, body) {
 // Velger handling ut fra HTTP-metoden og adressen.
 async function handleApi(request, response, path, dev) {
     const method = request.method
-    // Skrivende endepunkter krever JSON, også ved sletting og utlogging.
+    // Skrivende endepunkter krever JSON, også ved sletting.
     const body = ['POST', 'PATCH', 'DELETE'].includes(method) ? await readBody(request) : {}
 
 
@@ -206,6 +208,7 @@ export async function handle(request, response, dev = false) {
             if (['ENOENT', 'EISDIR'].includes(error.code)) fail(404, 'Siden finnes ikke.')
             throw error
         }
+        // HEAD får de samme responsheaderne som GET, uten filinnhold.
         response.writeHead(200, { 'Content-Type': contentTypes[extname(file)] })
         response.end(request.method === 'HEAD' ? undefined : data)
     } catch (error) {

@@ -1,6 +1,7 @@
 ﻿/* Ordner statusfiltrene i en rad. */
 .case-filter {
     display: flex;
+    /* Knappene kan gå over flere linjer på smale skjermer. */
     flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 20px;

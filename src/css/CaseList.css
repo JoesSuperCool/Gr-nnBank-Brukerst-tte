@@ -4,5 +4,6 @@
 .case-list {
     display: flex;
     flex-direction: column;
+    /* Holder jevn avstand mellom kortene uavhengig av innholdet. */
     gap: 15px;
 }

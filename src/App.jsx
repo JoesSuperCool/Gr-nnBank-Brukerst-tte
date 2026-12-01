@@ -18,6 +18,7 @@ function App() {
 
     // Henter tilgang og saker når siden åpnes.
     useEffect(() => {
+        // Ignorer svar som kommer etter at effekten er ryddet opp.
         let active = true
 
         async function loadCases() {
@@ -67,6 +68,7 @@ function App() {
             return runAction(async () => {
                 const createdCase = await caseRepository.create(fields)
                 setCases(items => [createdCase, ...items])
+                // Gjør den nye saken synlig uansett hvilket filter som var valgt.
                 setFilter('Alle')
             })
         }
@@ -143,6 +145,7 @@ function App() {
 
                 {access && (
                     <>
+                        {/* Nøkkelen henter riktige standardverdier ved å opprette skjemaet på nytt. */}
                         <CaseForm
                             key={editingCase?.id ?? 'new'}
                             editingCase={editingCase}

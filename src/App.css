@@ -22,6 +22,7 @@
     margin-top: 1rem;
 }
 
+/* Tekstfeltet fyller raden selv om etiketten og knappen beholder naturlig bredde. */
 .case-message-form textarea {
     width: 100%;
     min-height: 4rem;

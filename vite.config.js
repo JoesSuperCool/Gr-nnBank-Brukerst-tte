@@ -11,6 +11,7 @@ function localApi() {
             }
 
             try {
+                // Importen åpner databasen ved første API-kall.
                 const { handle } = await import('./server/index.js')
                 await handle(request, response, true)
             } catch (error) {

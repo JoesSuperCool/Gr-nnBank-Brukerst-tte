@@ -1,5 +1,6 @@
 ﻿// Sender forespørsler til API-et og leser JSON-svaret.
 async function request(path, method = 'GET', body) {
+    // Forespørselen går til samme opphav, slik at nettleseren kan sende eierens informasjonskapsel.
     const response = await fetch('/api' + path, {
         method,
         headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
@@ -26,6 +27,7 @@ export default {
     getCases: () => request('/cases'),
     create: (fields) => request('/cases', 'POST', fields),
     update: (id, fields) => request(`/cases/${id}`, 'PATCH', fields),
+    // Sletting sender et tomt objekt fordi API-et krever JSON også for DELETE.
     remove: (id) => request(`/cases/${id}`, 'DELETE', {}),
     sendMessage: (id, message) => request(`/cases/${id}/messages`, 'POST', { message })
 }

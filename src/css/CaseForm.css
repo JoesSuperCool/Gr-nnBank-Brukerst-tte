@@ -23,6 +23,7 @@
 
 .case-form textarea {
     min-height: 100px;
+    /* Brukeren kan gjøre feltet høyere innenfor skjemabredden. */
     resize: vertical;
 }
 

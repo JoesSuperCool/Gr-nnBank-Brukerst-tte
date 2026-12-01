@@ -9,6 +9,7 @@
     margin: 0;
 }
 
+/* Holder systemnavnet tett på sidens hovedoverskrift. */
 .header p {
     margin: 8px 0 0;
 }

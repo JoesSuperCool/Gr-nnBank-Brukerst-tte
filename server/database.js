@@ -8,6 +8,7 @@ mkdirSync(directory, { recursive: true })
 export const db = new DatabaseSync(resolve(directory, 'helpdesk.sqlite'))
 
 // Oppretter tabellene første gang. Sletting av en sak fjerner også meldingene.
+// Ved kortvarig låsing kan SQLite vente i opptil fem sekunder.
 db.exec(`
     PRAGMA foreign_keys = ON;
     PRAGMA busy_timeout = 5000;

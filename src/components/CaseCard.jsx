@@ -3,7 +3,7 @@ import '../css/CaseCard.css'
 
 // Viser en sak med status, meldinger og eventuelle administratorknapper.
 function CaseCard({ item, adminActions, busy }) {
-    // Gir hvert meldingsfelt sin egen ID.
+    // Saks-ID-en kobler etiketten til riktig felt når flere kort vises.
     const messageFieldId = `message-${item.id}`
 
     // Sender den valgte statusen til appen.

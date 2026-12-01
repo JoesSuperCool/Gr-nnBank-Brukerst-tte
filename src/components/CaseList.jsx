@@ -6,6 +6,7 @@ function CaseList({ cases, adminActions, busy }) {
     return (
         <section className="case-list">
             {cases.length === 0 && <p>Ingen saker å vise.</p>}
+            {/* Saks-ID-en holder kortet knyttet til riktig sak når listen endres. */}
             {cases.map(item => <CaseCard key={item.id} item={item} adminActions={adminActions} busy={busy} />)}
         </section>
     )

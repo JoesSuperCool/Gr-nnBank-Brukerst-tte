@@ -19,6 +19,7 @@
     gap: 10px;
 }
 
+/* Gir saksbehandlingsknappene samme grønne ramme som statusfiltrene. */
 .case-actions button {
     padding: 10px 15px;
     background-color: white;

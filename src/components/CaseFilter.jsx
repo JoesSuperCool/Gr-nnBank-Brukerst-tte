@@ -5,6 +5,7 @@ import '../css/CaseFilter.css'
 function CaseFilter({ filter, setFilter }) {
     return (
         <div className="case-filter">
+            {/* Alle viser hele listen. aria-pressed formidler aktivt filter til skjermlesere. */}
             {['Alle', ...caseStatuses].map(status => (
                 <button
                     key={status}

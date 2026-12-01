@@ -6,6 +6,7 @@ function CaseForm({ editingCase, busy, onSave, onCancel }) {
     async function handleSubmit(event) {
         event.preventDefault()
         const form = event.currentTarget
+        // Feltenes name-attributter svarer til nøklene API-et forventer.
         const values = Object.fromEntries(new FormData(form))
         if (await onSave(values)) form.reset()
     }
