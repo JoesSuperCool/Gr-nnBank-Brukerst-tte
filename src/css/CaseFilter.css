@@ -1,4 +1,8 @@
 ﻿/* Ordner statusfiltrene i en rad. */
+/*
+ * Flex legger filterknappene på en rad så lenge bredden tillater det. flex-wrap flytter knapper
+ * til neste rad, og bunnmargen skiller filteret fra sakslisten.
+ */
 .case-filter {
     display: flex;
     /* Knappene kan gå over flere linjer på smale skjermer. */
@@ -7,8 +11,12 @@
     margin-bottom: 20px;
 }
 
-/* Setter utseendet til filterknappene. */
+/*
+ * Grunnregelen gir knappene felles størrelse rundt teksten samt grønn kant. Den samme knappen kan
+ * få en annen bakgrunn og tekstfarge ved valg.
+ */
 .case-filter button {
+    /* Samme kant og bakgrunn på alle knappene gir et felles utgangspunkt før aktivt valg markeres. */
     background-color: white;
     color: #145438;
     border: 1px solid #145438;
@@ -18,6 +26,10 @@
 
 /* Gir den valgte filterknappen en annen farge. */
 
+/*
+ * CaseFilter legger active på elementet som samsvarer med filterverdien i App. Denne regelen
+ * endrer fargene slik at valgt knapp kan gjenkjennes i raden.
+ */
 .case-filter .active {
     background-color: #145438;
     color: white;

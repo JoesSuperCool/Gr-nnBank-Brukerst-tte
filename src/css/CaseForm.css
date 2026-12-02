@@ -1,6 +1,11 @@
 ﻿/* Gir skjemaet en egen boks med luft mellom feltene. */
+/*
+ * Flex med kolonner legger etiketter, felt og knapper under hverandre. gap gir avstand mellom
+ * barna, mens padding skiller innholdet fra kanten på den hvite boksen.
+ */
 .case-form {
     display: flex;
+    /* Etikettene ligger over feltene. gap gir samme avstand mellom hvert element i skjemaet. */
     flex-direction: column;
     gap: 12px;
     background-color: white;
@@ -10,13 +15,23 @@
     margin-bottom: 30px;
 }
 
-/* Fjerner overskriftens toppmarg. Skjemaboksen har allerede innvendig luft. */
+/*
+ * Skjemaets overskrift står øverst i boksen. Null toppmarg gjør at avstanden over overskriften
+ * styres av boksens padding.
+ */
 .case-form h2 {
     margin-top: 0;
 }
 
-/* Gir tittel og beskrivelse lik kant, avrunding og innvendig luft. */
+/*
+ * Tekstfelt og tekstområde får samme padding, kant og avrunding. Kommaet samler velgerne, slik at
+ * de deler disse egenskapene.
+ */
 .case-form input,
+/*
+ * Minstehøyden gir plass til en beskrivelse over flere linjer. resize begrenser manuell endring
+ * til høyden, slik at feltet holder seg innenfor skjemaets bredde.
+ */
 .case-form textarea {
     padding: 12px;
     border: 1px solid #cccccc;
@@ -27,10 +42,14 @@
 .case-form textarea {
     min-height: 100px;
     /* Brukeren kan gjøre feltet høyere innenfor skjemabredden. */
+    /* Vertikal endring gir plass til lengre beskrivelser uten at feltet går utenfor kortet. */
     resize: vertical;
 }
 
-/* Gir skjemaknappene en grønn bakgrunn og nok innvendig luft rundt teksten. */
+/*
+ * Skjemaknappene bruker grønn bakgrunn og hvit tekst. Padding gir klikkeflate rundt teksten, mens
+ * avrundingen følger resten av skjemaet.
+ */
 .case-form button {
     background-color: #145438;
     color: white;
@@ -39,7 +58,10 @@
     padding: 12px;
 }
 
-/* Lysner bakgrunnen når pekeren ligger over en knapp. */
+/*
+ * Pekeren over knappen utløser en lysere grønnfarge. Fargebyttet gir respons uten å flytte de
+ * andre feltene.
+ */
 .case-form button:hover {
     background-color: #287a50;
 }

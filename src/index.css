@@ -1,19 +1,30 @@
 ﻿/* Globale innstillinger for hele nettsiden. */
 
-/* Regner kant og innvendig luft som del av elementets bredde. */
+/*
+ * Den universelle velgeren gir elementer samme boksmodell. border-box gjør at kant og innvendig
+ * luft inngår i en eventuell oppgitt bredde.
+ */
 * {
+    /* Når et felt er satt til full bredde, inngår både kant og innvendig luft i bredden. */
     box-sizing: border-box;
 }
 
-/* Setter grunnfarger og skrifttype. */
+/*
+ * Body setter standardfarger og skrifttype for siden. Når standardmargen fjernes, kan topp- og
+ * bunntekstens bakgrunn gå helt ut til kanten.
+ */
 body {
+    /* Fjerner nettleserens standardmarg, slik at topp- og bunnteksten går ut til vinduskanten. */
     margin: 0;
     font-family: Arial, sans-serif;
     background-color: #f3f5f4;
     color: #202b25;
 }
 
-/* Gir skjemafeltene samme skrifttype som resten av siden. */
+/*
+ * Disse skjemakontrollene bruker sidens skrifttype og samme skriftstørrelse. Fellesregelen gir et
+ * likt utgangspunkt for komponentenes mer spesifikke regler.
+ */
 button,
 input,
 textarea {
@@ -21,7 +32,10 @@ textarea {
     font-size: 16px;
 }
 
-/* Bruker håndpekeren for knapper på tvers av siden. */
+/*
+ * cursor endrer pekeren over knapper til en hånd. Det gir en synlig markering av at elementet er
+ * en knapp uten å endre utseendet ellers.
+ */
 button {
     cursor: pointer;
 }

@@ -1,16 +1,27 @@
 ﻿/* Setter farger og avstand i toppteksten. */
+/*
+ * Toppteksten får en grønn flate med hvit tekst og plass rundt innholdet. Sideinnrykket er en
+ * prosentandel av bredden og skalerer med vinduet.
+ */
 .header {
     background-color: #145438;
     color: white;
+    /* Prosentverdien gir samme sideinnrykk som hovedinnholdet før det når maksbredden. */
     padding: 25px 5%;
 }
 
-/* Fjerner overskriftens standardmarg, slik at topptekstens padding styrer plasseringen. */
+/*
+ * Hovedoverskriftens standardmarg fjernes inne i toppteksten. Padding på beholderen bestemmer
+ * avstanden fra teksten til kanten.
+ */
 .header h1 {
     margin: 0;
 }
 
-/* Holder systemnavnet tett på sidens hovedoverskrift. */
+/*
+ * Avsnittet får bare en liten toppmarg for å skille undertittelen fra hovedoverskriften. Resten av
+ * luftingen styres av topptekstens padding.
+ */
 .header p {
     margin: 8px 0 0;
 }

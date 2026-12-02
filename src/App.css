@@ -1,36 +1,56 @@
 ﻿/* Sørger for at footeren ligger nederst på siden. */
 
+/*
+ * App blir en vertikal flexbeholder fra topptekst til bunntekst. min-height bruker vindushøyden
+ * som minimum, mens ekstra innhold kan gjøre siden høyere.
+ */
 .app {
+    /* Minstehøyden fyller vinduet på korte sider. Lengre sakslister kan øke høyden. */
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-/* Begrenser bredden på hovedinnholdet. */
+/*
+ * Bredden på 90 prosent gir luft på hver side, og max-width setter en øvre grense på store
+ * skjermer. Auto-margene sentrerer hovedområdet, mens flex lar det fylle ledig høyde.
+ */
 .main {
     width: 90%;
+    /* Prosentbredden gir luft på smale skjermer. Maksbredden begrenser linjelengden på brede skjermer. */
     max-width: 1000px;
     margin: 30px auto;
     /* Lar hovedområdet fylle ledig høyde og skyve bunnteksten ned på korte sider. */
     flex: 1;
 }
 
-/* Plasserer meldingsfeltene under hverandre. */
+/*
+ * Grid legger etikett, tekstfelt og knapp på hver sin rad med fast mellomrom. justify-items holder
+ * knappen ved venstrekanten, og margin-top skiller skjemaet fra saksinnholdet.
+ */
 .case-message-form {
     display: grid;
+    /* Venstrejusteringen lar sendeknappen beholde sin egen bredde. Tekstfeltet overstyrer dette med width. */
     justify-items: start;
     gap: 0.5rem;
     margin-top: 1rem;
 }
 
-/* Tekstfeltet fyller raden selv om etiketten og knappen beholder naturlig bredde. */
+/*
+ * Bredden overstyrer gridens venstrejustering slik at tekstfeltet dekker raden. Minstehøyden gir
+ * plass til flere linjer allerede før brukeren skriver.
+ */
 .case-message-form textarea {
     width: 100%;
     min-height: 4rem;
 }
 
-/* Beholder linjeskift og bryter lange ord. */
+/*
+ * pre-wrap viser linjeskiftene fra teksten brukeren sendte inn. overflow-wrap lar lange
+ * sammenhengende ord brytes når kortet blir smalt.
+ */
 .case-text {
+    /* Meldinger og beskrivelser bruker samme regel, slik at avsnitt fra tekstfeltet vises i kortet. */
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }

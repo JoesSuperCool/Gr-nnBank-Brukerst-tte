@@ -1,6 +1,7 @@
 ﻿import '../css/Header.css'
 
-// Viser navn og tittel øverst på siden.
+// Header viser sidens hovedoverskrift og navnet på systemet. Den har ingen props fordi teksten er
+// den samme for alle roller og kan vises før API-et svarer.
 function Header() {
 
     return (

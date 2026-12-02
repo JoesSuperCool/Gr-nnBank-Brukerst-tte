@@ -5,9 +5,8 @@ import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 import './index.css'
 
-// Kobler React-applikasjonen til HTML-dokumentet.
-// StrictMode kjører blant annet effekter på nytt under utvikling for å sjekke oppryddingen.
-// Oppretter en React-rot i elementet med ID root fra index.html.
+// React knyttes til elementet med ID root fra index.html. render viser App der, og StrictMode
+// kjører ekstra utviklingssjekker for blant annet opprydding av effekter.
 ReactDOM.createRoot(document.getElementById('root')).render(
     <React.StrictMode>
         <App />

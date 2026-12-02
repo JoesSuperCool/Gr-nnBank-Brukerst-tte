@@ -1,7 +1,7 @@
 ﻿import '../css/Footer.css'
 
-// Viser bankens navn og systemnavnet nederst på siden.
-// Bunnteksten vises også mens saksoversikten lastes.
+// Footer viser organisasjonen og systemnavnet i to avsnitt. App plasserer den utenfor den
+// rolleavhengige delen, så den vises også mens sakslisten lastes.
 function Footer() {
 
     return (

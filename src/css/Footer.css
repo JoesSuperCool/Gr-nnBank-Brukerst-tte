@@ -1,12 +1,21 @@
 ﻿/* Setter farger og avstand i bunnteksten. */
+/*
+ * Bunnteksten gir sidens avslutning samme grønnfarge som toppteksten. Begge linjene midtstilles
+ * gjennom text-align på beholderen.
+ */
 .footer {
     background-color: #145438;
     color: white;
+    /* Begge tekstlinjene får samme midtstilling gjennom den ytre footeren. */
     text-align: center;
     padding: 20px;
 }
 
-/* Holder tekstlinjene tettere samlet enn luftingen rundt bunnteksten. */
+/*
+ * Hvert avsnitt får lik margin rundt teksten. Den lille margen holder de to linjene samlet
+ * innenfor bunntekstens større padding.
+ */
 .footer p {
+    /* Avsnittene får små marger, mens bunntekstens padding gir større avstand til ytterkanten. */
     margin: 5px;
 }

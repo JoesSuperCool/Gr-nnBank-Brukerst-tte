@@ -1,9 +1,13 @@
 ﻿/* Plasserer sakene under hverandre. */
 
-/* Legger saksboksene i en liste med avstand mellom dem. */
+/*
+ * Listen legger sakskortene under hverandre. gap legger avstand mellom kortene, så hvert kort
+ * slipper å definere sin egen ytre marg.
+ */
 .case-list {
     display: flex;
     flex-direction: column;
     /* Holder jevn avstand mellom kortene uavhengig av innholdet. */
+    /* Avstanden styres av listen. Det siste kortet trenger derfor ingen egen bunnmarg. */
     gap: 15px;
 }

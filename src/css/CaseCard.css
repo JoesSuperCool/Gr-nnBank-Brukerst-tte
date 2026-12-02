@@ -1,26 +1,41 @@
 ﻿/* Gir hver sak en hvit boks med kant og innvendig luft. */
+/*
+ * Bakgrunn, kant og avrunding markerer hvor ett kort slutter og det neste begynner. Padding gir
+ * teksten avstand til kanten, og lange ord kan brytes.
+ */
 .case-card {
     background-color: white;
     border: 1px solid #dddddd;
     border-radius: 8px;
     padding: 20px;
+    /* Lange titler og navn kan brytes for å holde kortet innenfor kolonnen. */
     overflow-wrap: anywhere;
 }
 
-/* Grønn tittel skiller saksnavnet fra beskrivelsen. */
+/*
+ * Velgeren gjelder saksoverskriften inne i kortet. Grønn tekst skiller tittelen visuelt fra
+ * meldinger, status og beskrivelse.
+ */
 .case-card h3 {
     color: #145438;
 }
 
-/* Lar saksknappene gå over flere linjer når plassen er knapp. */
+/*
+ * Flex legger knappene og statusvelgeren ved siden av hverandre når de får plass. flex-wrap lager
+ * nye rader på smale skjermer, og gap holder avstanden jevn.
+ */
 .case-actions {
     display: flex;
     align-items: center;
+    /* Når knappene og statusvelgeren ikke får plass side ved side, flyttes de til en ny rad. */
     flex-wrap: wrap;
     gap: 10px;
 }
 
-/* Gir saksbehandlingsknappene samme grønne ramme som statusfiltrene. */
+/*
+ * Knappene får hvit bakgrunn, grønn kant og ekstra plass rundt teksten. Regelen gjelder bare
+ * handlingsraden og påvirker derfor ikke meldingsknappen.
+ */
 .case-actions button {
     padding: 10px 15px;
     background-color: white;
@@ -29,7 +44,10 @@
     border-radius: 5px;
 }
 
-/* Bytter til grønn bakgrunn og hvit tekst når pekeren ligger over knappen. */
+/*
+ * Hover-regelen slår inn mens pekeren står over en handlingsknapp. Grønn bakgrunn og hvit tekst
+ * gir synlig tilbakemelding uten at knappens størrelse endres.
+ */
 .case-actions button:hover {
     background-color: #145438;
     color: white;

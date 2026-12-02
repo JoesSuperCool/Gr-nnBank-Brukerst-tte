@@ -1,12 +1,20 @@
 ﻿import '../css/CaseForm.css'
 
-// Bruker samme skjema til å opprette og redigere saker.
+// Skjemaet bruker samme felter ved oppretting og redigering. editingCase gir startverdier, mens
+// onSave og onCancel lar App bestemme hva som skjer etter innsending eller avbrudd.
 function CaseForm({ editingCase, busy, onSave, onCancel }) {
-    // Beholder feltene hvis lagringen mislykkes, slik at brukeren kan prøve igjen.
+    // App sender den valgte saken ved redigering. Ved oppretting får skjemaet ingen sak å fylle inn.
+    const isEditing = Boolean(editingCase)
+    // Eldre saker uten innsendernavn kan fortsatt redigeres.
+    const requiresRequesterName = !isEditing || Boolean(editingCase.requesterName)
+
+    // Skjemaet leser verdiene som står i feltene når brukeren trykker på lagringsknappen. Det
+    // samler dem i et objekt og venter på at onSave har rapportert resultatet.
     async function handleSubmit(event) {
-        // Hindrer vanlig skjemanavigasjon og leser feltene fra skjemaet som ble sendt inn.
+        // Stopp nettleserens vanlige innsending. App lagrer saken via API-et på samme side.
         event.preventDefault()
         const form = event.currentTarget
+        // FormData leser de nåværende verdiene med de samme navnene som står på feltene.
         const fields = new FormData(form)
         const requesterName = fields.get('requesterName').trim()
         const values = {
@@ -14,13 +22,15 @@ function CaseForm({ editingCase, busy, onSave, onCancel }) {
             description: fields.get('description')
         }
 
-        // Eldre saker uten navn kan redigeres uten at brukerstøtte fyller inn et ukjent navn.
-        if (requesterName || !editingCase || editingCase.requesterName) {
+        // Et innskrevet navn sendes med. Et valgfritt felt som er tomt på en eldre sak utelates,
+        // slik at serveren kan beholde den eksisterende verdien.
+        if (requesterName || requiresRequesterName) {
             values.requesterName = requesterName
         }
-        const saved = await onSave(values)
 
-        // Tømmer feltene når App bekrefter at serveren har lagret saken.
+        const saved = await onSave(values)
+        // onSave gir true etter at serveren har lagret saken. Feltverdiene beholdes ved false og
+        // kan brukes i neste forsøk.
         if (saved) {
             form.reset()
         }
@@ -28,21 +38,19 @@ function CaseForm({ editingCase, busy, onSave, onCancel }) {
 
     return (
         <form className="case-form" onSubmit={handleSubmit}>
-            {/* Overskriften og lagringsknappen følger samme opprettings- eller redigeringsmodus. */}
-            <h2>{editingCase ? 'Rediger sak' : 'Opprett ny sak'}</h2>
+            <h2>{isEditing ? 'Rediger sak' : 'Opprett ny sak'}</h2>
 
-            {/* Navnet er påkrevd ved oppretting. Ved redigering kan et eksisterende navn korrigeres. */}
             <label htmlFor="requesterName">Innsenders navn</label>
             <input
                 id="requesterName"
                 name="requesterName"
-                autoComplete={editingCase ? 'off' : 'name'}
+                autoComplete={isEditing ? 'off' : 'name'}
                 defaultValue={editingCase?.requesterName ?? ''}
                 maxLength={120}
-                required={!editingCase || Boolean(editingCase.requesterName)}
+                required={requiresRequesterName}
             />
 
-            {/* Viser de lagrede verdiene når en sak redigeres. */}
+            {/* defaultValue fyller inn den lagrede tittelen ved oppstart. Deretter styrer brukeren feltet direkte. */}
             <label htmlFor="title">Tittel</label>
             <input
                 id="title"
@@ -52,7 +60,6 @@ function CaseForm({ editingCase, busy, onSave, onCancel }) {
                 required
             />
 
-            {/* Feltetikettene kobles til feltene med ID. Required og maxLength gir nettleseren regler for innsending. */}
             <label htmlFor="description">Beskrivelse</label>
             <textarea
                 id="description"
@@ -62,13 +69,12 @@ function CaseForm({ editingCase, busy, onSave, onCancel }) {
                 required
             />
 
-            {/* Låser knappene mens serveren behandler forespørselen. */}
             <button disabled={busy}>
-                {editingCase ? 'Lagre endringer' : 'Opprett sak'}
+                {isEditing ? 'Lagre endringer' : 'Opprett sak'}
             </button>
 
-            {/* Avbryt vises i redigeringsmodus og lar App gå tilbake til oppretting. */}
-            {editingCase && (
+            {/* Avbryt ber App skifte tilbake til oppretting uten å sende skjemaverdiene til API-et. */}
+            {isEditing && (
                 <button type="button" onClick={onCancel} disabled={busy}>
                     Avbryt
                 </button>
