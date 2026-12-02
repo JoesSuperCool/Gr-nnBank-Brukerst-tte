@@ -11,6 +11,7 @@
     width: 90%;
     max-width: 1000px;
     margin: 30px auto;
+    /* Lar hovedområdet fylle ledig høyde og skyve bunnteksten ned på korte sider. */
     flex: 1;
 }
 

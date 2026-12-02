@@ -7,6 +7,7 @@
     overflow-wrap: anywhere;
 }
 
+/* Grønn tittel skiller saksnavnet fra beskrivelsen. */
 .case-card h3 {
     color: #145438;
 }
@@ -28,6 +29,7 @@
     border-radius: 5px;
 }
 
+/* Bytter til grønn bakgrunn og hvit tekst når pekeren ligger over knappen. */
 .case-actions button:hover {
     background-color: #145438;
     color: white;

@@ -1,18 +1,23 @@
 ﻿import { useEffect, useState } from 'react'
+// Komponenten laster inn stilene for sideoppsettet. Underkomponentene får data og hendelser fra App gjennom props.
 import './App.css'
 import Header from './components/Header.jsx'
 import CaseForm from './components/CaseForm.jsx'
 import CaseList from './components/CaseList.jsx'
 import CaseFilter from './components/CaseFilter.jsx'
 import Footer from './components/Footer.jsx'
+// Nettleserens repository sender HTTP-kall til API-et. Serverens repository håndterer SQLite.
 import caseRepository from './repositories/caseRepository.js'
 
 // Holder oversikt over tilgang, saker og aktivt skjema.
 function App() {
+    // Tilgangen starter som ukjent. Sakslisten fylles når API-et svarer.
     const [access, setAccess] = useState(null)
     const [cases, setCases] = useState([])
+    // Filteret starter på alle saker. En tom redigeringsverdi betyr at skjemaet oppretter en sak.
     const [filter, setFilter] = useState('Alle')
     const [editingCase, setEditingCase] = useState(null)
+    // Feilteksten vises i hovedinnholdet. Busy-verdien deaktiverer knapper mens en handling pågår.
     const [error, setError] = useState('')
     const [busy, setBusy] = useState(false)
 
@@ -26,6 +31,7 @@ function App() {
                 const access = await caseRepository.getAccess()
                 const items = await caseRepository.getCases()
 
+                // Oppdater listen og tilgangen sammen, slik at oversikten vises med riktig rolle.
                 if (active) {
                     setCases(items)
                     setAccess(access)
@@ -35,12 +41,14 @@ function App() {
             }
         }
 
+        // Effekten starter innlastingen og registrerer opprydding. Den tomme avhengighetslisten knytter effekten til monteringen.
         void loadCases()
         return () => { active = false }
     }, [])
 
     // Viser API-feil og låser skjemaene mens en handling pågår.
     async function runAction(action) {
+        // Rydd bort forrige feil før neste forsøk. Returverdien forteller skjemaet om feltene kan tømmes.
         setBusy(true)
         setError('')
         try {
@@ -62,26 +70,26 @@ function App() {
         })
     }
 
-    // Oppretter en ny sak eller lagrer endringer i den valgte saken.
+    // Lukker redigeringen eller viser den nye saken etter vellykket lagring.
     function handleSaveCase(fields) {
-        if (!editingCase) {
-            return runAction(async () => {
-                const createdCase = await caseRepository.create(fields)
-                setCases(items => [createdCase, ...items])
-                // Gjør den nye saken synlig uansett hvilket filter som var valgt.
-                setFilter('Alle')
-            })
-        }
-
         return runAction(async () => {
-            await updateCase(editingCase.id, fields)
-            setEditingCase(null)
+            if (editingCase) {
+                await updateCase(editingCase.id, fields)
+                setEditingCase(null)
+                return
+            }
+
+            // Legg den nye saken øverst og velg Alle, slik at den blir synlig med en gang.
+            const createdCase = await caseRepository.create(fields)
+            setCases(items => [createdCase, ...items])
+            setFilter('Alle')
         })
     }
 
     // Beholder meldingene når API-et returnerer oppdaterte saksfelter.
     async function updateCase(id, fields) {
         const updatedCase = await caseRepository.update(id, fields)
+        // Bruk den nyeste listen og oppdater objektet med samme saks-ID.
         setCases(items => items.map(item => {
             if (item.id === id) {
                 return { ...item, ...updatedCase }
@@ -122,6 +130,7 @@ function App() {
     // Bruker valgt filter og gir bare brukerstøtte tilgang til saksknappene.
     const isAdmin = access?.isAdmin
     const filteredCases = cases.filter(item => filter === 'Alle' || item.status === filter)
+    // Brukerstøtte får funksjonene som trengs for saksknappene. API-et kontrollerer tilgangen ved hvert kall.
     const adminActions = isAdmin ? {
         onEdit: setEditingCase,
         onChangeStatus: handleChangeStatus,
@@ -132,8 +141,10 @@ function App() {
         <div className="app">
             <Header />
             <main className="main">
+                {/* Alert-rollen gjør feilen tilgjengelig for skjermlesere. */}
                 {error && <p role="alert">{error}</p>}
 
+                {/* Før tilgangen er kjent, viser siden ventetekst eller en knapp som starter innlastingen på nytt. */}
                 {!access && !error && <p>Laster …</p>}
 
                 {!access && error && (
@@ -144,7 +155,7 @@ function App() {
 
                 {access && (
                     <>
-                        {/* Nøkkelen henter riktige standardverdier ved å opprette skjemaet på nytt. */}
+                        {/* Ny nøkkel nullstiller feltene når brukeren bytter sak eller går tilbake til oppretting. */}
                         <CaseForm
                             key={editingCase?.id ?? 'new'}
                             editingCase={editingCase}
@@ -152,6 +163,7 @@ function App() {
                             onSave={handleSaveCase}
                             onCancel={() => setEditingCase(null)}
                         />
+                        {/* Oppdater henter en ny liste fra serveren. Filteret velger blant sakene som allerede er lastet inn. */}
                         <h2>{isAdmin ? 'Saksoversikt' : 'Mine saker'}</h2>
                         <button type="button" disabled={busy} onClick={handleRefreshCases}>Oppdater saksoversikt</button>
                         <CaseFilter filter={filter} setFilter={setFilter} />

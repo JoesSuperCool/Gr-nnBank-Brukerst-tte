@@ -3,6 +3,7 @@ import '../css/CaseFilter.css'
 
 // Viser ett filter for hver status og markerer det aktive filteret.
 function CaseFilter({ filter, setFilter }) {
+    // Valg av knapp oppdaterer filteret i App gjennom setFilter-propen.
     return (
         <div className="case-filter">
             {/* Alle viser hele listen. aria-pressed formidler aktivt filter til skjermlesere. */}

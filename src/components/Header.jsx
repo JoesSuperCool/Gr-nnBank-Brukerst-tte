@@ -9,6 +9,7 @@ function Header() {
             {/* Banknavnet er dokumentets hovedoverskrift. */}
             <h1>GrønnBank</h1>
 
+            {/* Undertittelen forklarer hvilket system siden tilhører. */}
             <p>Internt brukerstøttesystem</p>
 
         </header>

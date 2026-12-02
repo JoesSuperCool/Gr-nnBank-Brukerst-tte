@@ -1,15 +1,19 @@
 ﻿<!doctype html>
+<!-- Språkkoden forteller nettlesere og skjermlesere at siden bruker norsk bokmål. -->
 <html lang="nb">
   <head>
+    <!-- UTF-8 støtter norske tegn. Favicon vises blant annet i nettleserfanen. -->
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- Bruker enhetens bredde som grunnlag for layout på mobil. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Tittelen identifiserer appen i nettleserfanen og blant bokmerker. -->
     <title>GrønnBank brukerstøtte</title>
   </head>
   <body>
     <!-- React viser brukerstøttesystemet her. -->
     <div id="root"></div>
+    <!-- Modulinngangen starter React. Vite bygger den sammen med importene. -->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

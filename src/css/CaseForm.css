@@ -10,10 +10,12 @@
     margin-bottom: 30px;
 }
 
+/* Fjerner overskriftens toppmarg. Skjemaboksen har allerede innvendig luft. */
 .case-form h2 {
     margin-top: 0;
 }
 
+/* Gir tittel og beskrivelse lik kant, avrunding og innvendig luft. */
 .case-form input,
 .case-form textarea {
     padding: 12px;
@@ -21,12 +23,14 @@
     border-radius: 5px;
 }
 
+/* Gir beskrivelsen plass til flere linjer fra start. */
 .case-form textarea {
     min-height: 100px;
     /* Brukeren kan gjøre feltet høyere innenfor skjemabredden. */
     resize: vertical;
 }
 
+/* Gir skjemaknappene en grønn bakgrunn og nok innvendig luft rundt teksten. */
 .case-form button {
     background-color: #145438;
     color: white;
@@ -35,6 +39,7 @@
     padding: 12px;
 }
 
+/* Lysner bakgrunnen når pekeren ligger over en knapp. */
 .case-form button:hover {
     background-color: #287a50;
 }

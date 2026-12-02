@@ -5,6 +5,7 @@
     padding: 25px 5%;
 }
 
+/* Fjerner overskriftens standardmarg, slik at topptekstens padding styrer plasseringen. */
 .header h1 {
     margin: 0;
 }

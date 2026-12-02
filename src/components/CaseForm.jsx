@@ -2,17 +2,26 @@
 
 // Bruker samme skjema til å opprette og redigere saker.
 function CaseForm({ editingCase, busy, onSave, onCancel }) {
-    // Leser feltene og tømmer skjemaet når serveren har lagret saken.
+    // Beholder feltene hvis lagringen mislykkes, slik at brukeren kan prøve igjen.
     async function handleSubmit(event) {
+        // Hindrer vanlig skjemanavigasjon og leser feltene fra skjemaet som ble sendt inn.
         event.preventDefault()
         const form = event.currentTarget
-        // Feltenes name-attributter svarer til nøklene API-et forventer.
-        const values = Object.fromEntries(new FormData(form))
-        if (await onSave(values)) form.reset()
+        const fields = new FormData(form)
+        const saved = await onSave({
+            title: fields.get('title'),
+            description: fields.get('description')
+        })
+
+        // Tømmer feltene når App bekrefter at serveren har lagret saken.
+        if (saved) {
+            form.reset()
+        }
     }
 
     return (
         <form className="case-form" onSubmit={handleSubmit}>
+            {/* Overskriften og lagringsknappen følger samme opprettings- eller redigeringsmodus. */}
             <h2>{editingCase ? 'Rediger sak' : 'Opprett ny sak'}</h2>
 
             {/* Viser de lagrede verdiene når en sak redigeres. */}
@@ -25,6 +34,7 @@ function CaseForm({ editingCase, busy, onSave, onCancel }) {
                 required
             />
 
+            {/* Feltetikettene kobles til feltene med ID. Required og maxLength gir nettleseren regler for innsending. */}
             <label htmlFor="description">Beskrivelse</label>
             <textarea
                 id="description"
@@ -39,6 +49,7 @@ function CaseForm({ editingCase, busy, onSave, onCancel }) {
                 {editingCase ? 'Lagre endringer' : 'Opprett sak'}
             </button>
 
+            {/* Avbryt vises i redigeringsmodus og lar App gå tilbake til oppretting. */}
             {editingCase && (
                 <button type="button" onClick={onCancel} disabled={busy}>
                     Avbryt

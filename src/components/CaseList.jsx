@@ -3,6 +3,7 @@ import '../css/CaseList.css'
 
 // Viser én saksboks per sak og en melding hvis listen er tom.
 function CaseList({ cases, adminActions, onSendMessage, busy }) {
+    // Listen mottar de filtrerte sakene fra App. Hvert kort får dataene og handlingene det trenger gjennom props.
     return (
         <section className="case-list">
             {cases.length === 0 && <p>Ingen saker å vise.</p>}

@@ -7,6 +7,7 @@ function Footer() {
     return (
         <footer className="footer">
 
+            {/* Viser organisasjon og systemnavn som to egne tekstlinjer. */}
             <p>GrønnBank AS</p>
 
             <p>Internt brukerstøttesystem</p>

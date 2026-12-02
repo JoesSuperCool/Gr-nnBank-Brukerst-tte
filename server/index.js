@@ -1,15 +1,17 @@
-﻿import { createServer as createHttpServer } from 'node:http'
+﻿// Node-modulene håndterer nettverk, filer og generering av eiernøkler. Saksrepositoryet utfører databasespørringene.
+import { createServer as createHttpServer } from 'node:http'
 import { createServer as createHttpsServer } from 'node:https'
 import { randomBytes } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { extname, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { db } from './database.js'
+import { readFile } from 'node:fs/promises'
+import caseRepository, { supportAuthor } from './caseRepository.js'
 import { caseStatuses } from '../src/caseStatuses.js'
 
 // I produksjon leveres filene fra Vite-bygget.
 const dist = resolve('dist')
-const supportAuthor = 'support@network'
+// Filendelsen avgjør hvilke byggfiler som leveres og hvilken innholdstype nettleseren får.
 const contentTypes = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
     '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png'
@@ -28,6 +30,7 @@ function fail(status, message) {
 
 // Sjekker at innholdet er et JSON-objekt og begrenser størrelsen.
 async function readBody(request) {
+    // Skrivende API-kall må oppgi JSON som innholdstype før serveren leser dataene.
     if (request.headers['content-type'] !== 'application/json') {
         fail(415, 'Forventet JSON.')
     }
@@ -35,6 +38,7 @@ async function readBody(request) {
     // Teller byte mens dataene kommer inn.
     const chunks = []
     let bytes = 0
+    // Les én del av forespørselen om gangen. Iteratoren lar serveren sende et feilsvar hvis grensen overskrides.
     for await (const chunk of request.iterator({ destroyOnReturn: false })) {
         bytes += chunk.length
         if (bytes > 64 * 1024) {
@@ -50,6 +54,7 @@ async function readBody(request) {
     } catch {
         fail(400, 'Ugyldig JSON.')
     }
+    // Et JSON-objekt gir API-et navngitte felter som tittel og beskrivelse.
     if (!body || typeof body !== 'object' || Array.isArray(body)) {
         fail(400, 'Ugyldig forespørsel.')
     }
@@ -66,110 +71,68 @@ function requiredText(value, limit) {
 
 // Bruk TCP-forbindelsens adresse. Klienten kan ikke velge segment med HTTP-headere.
 function adminNetwork(request, dev) {
+    // Fjern IPv6-prefikset fra IPv4-adresser. Utviklingsmodus krever både en miljøinnstilling og lokal adresse.
     const address = request.socket.remoteAddress?.replace(/^::ffff:/, '') ?? ''
     if (dev) return process.env.GRONNBANK_DEV_ADMIN === '1' && address === '127.0.0.1'
     const match = /^192\.168\.20\.(\d+)$/.exec(address)
     if (!match) return false
 
+    // Siste tall i IPv4-adressen må ligge innenfor intervallet som er satt av til brukerstøtte.
     const lastOctet = Number(match[1])
     return lastOctet >= 4 && lastOctet <= 14
 }
 
 // Nettleserens tilfeldige nøkkel brukes til å finne dens egne saker.
 function browserOwner(request, response, dev) {
+    // Les eiernøkkelen hvis formatet stemmer. Kall uten svarobjekt kan bare slå opp eksisterende eierskap.
     const cookie = request.headers.cookie ?? ''
     const existing = /(?:^|;\s*)gronnbank_owner=(browser-[a-f0-9]{64})(?:;|$)/.exec(cookie)?.[1]
     if (existing || !response) return existing ?? null
 
+    // Generer en tilfeldig nøkkel og sett en HttpOnly-informasjonskapsel. I produksjon sendes den over HTTPS.
     const owner = 'browser-' + randomBytes(32).toString('hex')
     const secure = dev ? '' : '; Secure'
     response.setHeader('Set-Cookie', `gronnbank_owner=${owner}; Path=/; HttpOnly; SameSite=Strict; Max-Age=31536000${secure}`)
     return owner
 }
 
-// Slår opp en sak etter ID og svarer med 404 hvis den mangler.
-function getCase(id) {
-    const item = db.prepare('SELECT id, title, description, status FROM cases WHERE id = ?').get(id)
-    if (!item) fail(404, 'Saken finnes ikke.')
-    return item
-}
-
-// Bruk visningsnavn for nettlesereiere slik at eiernøkkelen blir på serveren.
-const messageFields = `id, CASE
-    WHEN author LIKE 'browser-%' THEN 'Sakseier'
-    WHEN author = '${supportAuthor}' THEN 'Brukerstøtte'
-    ELSE author
-END AS author, body, created_at`
-
-function listCases(response, owner, isAdmin) {
-    // Avgrenser både saker og tilhørende meldinger før responsen sendes.
-    if (!isAdmin && !owner) return send(response, 200, [])
-
-    const items = isAdmin
-        ? db.prepare('SELECT id, title, description, status FROM cases ORDER BY id DESC').all()
-        : db.prepare('SELECT id, title, description, status FROM cases WHERE owner = ? ORDER BY id DESC').all(owner)
-    // Meldinger legges på hver synlig sak i innsettingsrekkefølge.
-    const messages = db.prepare(`SELECT ${messageFields} FROM messages WHERE case_id = ? ORDER BY id`)
-    return send(response, 200, items.map(item => ({ ...item, messages: messages.all(item.id) })))
-}
-
-// Bruker nettleserens nøkkel som eier. Den eksisterende tabellen sikrer referansene.
-function createCase(response, body, owner) {
-    const title = requiredText(body.title, 120)
-    const description = requiredText(body.description, 5000)
-
-    db.prepare("INSERT OR IGNORE INTO accounts (username, password, role) VALUES (?, '', 'user')")
-        .run(owner)
-    const { lastInsertRowid } = db.prepare('INSERT INTO cases (owner, title, description) VALUES (?, ?, ?)')
-        .run(owner, title, description)
-    // Leser tilbake saks-ID og standardstatus fra databasen.
-    return send(response, 201, { ...getCase(lastInsertRowid), messages: [] })
-}
-
-// Sakseierens konto finnes allerede. Oppretter brukerstøttens avsenderkonto ved behov.
-function addMessage(response, id, body, author) {
-    const message = requiredText(body.message, 5000)
-    if (author === supportAuthor) {
-        db.prepare("INSERT OR IGNORE INTO accounts (username, password, role) VALUES (?, '', 'admin')")
-            .run(author)
-    }
-    const { lastInsertRowid } = db.prepare('INSERT INTO messages (case_id, author, body) VALUES (?, ?, ?)')
-        .run(id, author, message)
-    return send(response, 201, db.prepare(`SELECT ${messageFields} FROM messages WHERE id = ?`).get(lastInsertRowid))
-}
-
 // Beholder verdiene for felter som mangler i forespørselen.
-function updateCase(response, item, body) {
+function updateCase(item, body) {
     const title = body.title === undefined ? item.title : requiredText(body.title, 120)
     const description = body.description === undefined ? item.description : requiredText(body.description, 5000)
     const status = body.status === undefined ? item.status : body.status
     if (!caseStatuses.includes(status)) fail(400, 'Ugyldig saksstatus.')
-    db.prepare('UPDATE cases SET title = ?, description = ?, status = ? WHERE id = ?')
-        .run(title, description, status, item.id)
-    return send(response, 200, getCase(item.id))
+    return caseRepository.updateCase(item.id, title, description, status)
 }
 
 // Velger handling ut fra HTTP-metoden og adressen.
 async function handleApi(request, response, path, dev) {
     const method = request.method
     // Skrivende endepunkter krever JSON, også ved sletting.
-    const body = ['POST', 'PATCH', 'DELETE'].includes(method) ? await readBody(request) : {}
-
+    let body = {}
+    if (['POST', 'PATCH', 'DELETE'].includes(method)) {
+        body = await readBody(request)
+    }
 
     // Administratorrettigheter følger kilden til TCP-forbindelsen.
     const isAdmin = adminNetwork(request, dev)
 
+    // React bruker tilgangssvaret til å velge overskrift og vise administrasjonsknappene.
     if (method === 'GET' && path === '/api/access') {
         return send(response, 200, { isAdmin })
     }
 
+    // Sakslisten inneholder de sakene rollen eller eiernøkkelen gir tilgang til.
     if (path === '/api/cases' && method === 'GET') {
-        return listCases(response, browserOwner(request), isAdmin)
+        return send(response, 200, caseRepository.listCases(browserOwner(request), isAdmin))
     }
 
+    // Nye saker får en eier og validerte tekstfelter. Svaret inneholder de lagrede verdiene.
     if (path === '/api/cases' && method === 'POST') {
         const owner = isAdmin ? supportAuthor : browserOwner(request, response, dev)
-        return createCase(response, body, owner)
+        const title = requiredText(body.title, 120)
+        const description = requiredText(body.description, 5000)
+        return send(response, 201, caseRepository.createCase(owner, title, description))
     }
 
     // Leser saks-ID og eventuell meldingssti fra URL-en.
@@ -181,38 +144,45 @@ async function handleApi(request, response, path, dev) {
     // Sakseiere kan sende meldinger. Øvrige handlinger krever administratortilgang.
     if (!isAdmin && !sendingMessage) fail(403, 'Handlingen krever administratortilgang.')
 
+    // Godta bare ID-er som JavaScript kan representere nøyaktig som heltall.
     const id = Number(caseId)
     if (!Number.isSafeInteger(id)) fail(404, 'Saken finnes ikke.')
 
     if (!isAdmin) {
         // Bruk samme svar for andres saker og saker som ikke finnes.
         const owner = browserOwner(request)
-        if (!owner || !db.prepare('SELECT 1 FROM cases WHERE id = ? AND owner = ?').get(id, owner)) {
+        if (!owner || !caseRepository.belongsToOwner(id, owner)) {
             fail(404, 'Saken finnes ikke.')
         }
-        return addMessage(response, id, body, owner)
+        return send(response, 201, caseRepository.addMessage(id, owner, requiredText(body.message, 5000)))
     }
 
-    const item = getCase(id)
+    // Slå opp saken før brukerstøtte kan endre den eller sende en melding.
+    const item = caseRepository.getCase(id)
+    if (!item) fail(404, 'Saken finnes ikke.')
     if (sendingMessage) {
-        return addMessage(response, id, body, supportAuthor)
+        return send(response, 201, caseRepository.addMessage(id, supportAuthor, requiredText(body.message, 5000)))
     }
+    // PATCH oppdaterer saksfeltene. DELETE fjerner saken, og SQLite fjerner tilhørende meldinger.
     if (method === 'PATCH' && !messagePath) {
-        return updateCase(response, item, body)
+        return send(response, 200, updateCase(item, body))
     }
     if (method === 'DELETE' && !messagePath) {
-        db.prepare('DELETE FROM cases WHERE id = ?').run(id)
+        caseRepository.removeCase(id)
         return send(response, 200, null)
     }
 
+    // Stien er kjent, men kombinasjonen av sti og HTTP-metode har ingen handling.
     fail(405, 'Metoden støttes ikke.')
 }
 
 // Tar imot forespørsler til både API-et og nettsiden.
 export async function handle(request, response, dev = false) {
     try {
+        // Be nettleseren respektere oppgitt innholdstype. URL-objektet skiller stien fra spørringsparametrene.
         response.setHeader('X-Content-Type-Options', 'nosniff')
         const path = new URL(request.url, 'http://localhost').pathname
+        // Vent på API-kallet her, slik at catch-blokken også fanger asynkrone API-feil.
         if (path.startsWith('/api/')) return await handleApi(request, response, path, dev)
         if (dev || !['GET', 'HEAD'].includes(request.method)) fail(404, 'Siden finnes ikke.')
 
@@ -220,10 +190,10 @@ export async function handle(request, response, dev = false) {
         const file = resolve(dist, '.' + (path === '/' ? '/index.html' : decodeURIComponent(path)))
         if (!file.startsWith(dist + sep) || !contentTypes[extname(file)]) fail(404, 'Siden finnes ikke.')
 
-        // Leser filen og svarer med 404 hvis den ikke finnes.
+        // Leser byggfilen asynkront slik at serveren kan behandle andre forespørsler.
         let data
         try {
-            data = readFileSync(file)
+            data = await readFile(file)
         } catch (error) {
             if (['ENOENT', 'EISDIR'].includes(error.code)) fail(404, 'Siden finnes ikke.')
             throw error
@@ -240,6 +210,7 @@ export async function handle(request, response, dev = false) {
 
 // Starter en egen lytter når filen kjøres direkte.
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+    // Startargumentet velger utviklingsmodus. Miljøvariabler kan overstyre standardadresse og port.
     const dev = process.argv.includes('--dev')
     const host = process.env.GRONNBANK_HOST || (dev ? '127.0.0.1' : '192.168.20.3')
     const port = Number(process.env.GRONNBANK_PORT || (dev ? 3001 : 443))

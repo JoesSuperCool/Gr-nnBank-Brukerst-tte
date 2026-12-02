@@ -29,6 +29,7 @@ function CaseCard({ item, adminActions, onSendMessage, busy }) {
         }
     }
 
+    // Kortet viser de lagrede saksfeltene og bruker saks-ID-en til å identifisere meldingsfeltet.
     return (
         <article className="case-card">
             <p>
@@ -39,6 +40,7 @@ function CaseCard({ item, adminActions, onSendMessage, busy }) {
             <p className="case-text">{item.description}</p>
             <p>Status: <strong>{item.status}</strong></p>
 
+            {/* Meldingsdelen vises når saken har meldinger. React bruker meldings-ID som nøkkel for hver oppføring. */}
             {item.messages.length > 0 && (
                 <section>
                     <h4>Meldinger i saken</h4>
@@ -62,6 +64,7 @@ function CaseCard({ item, adminActions, onSendMessage, busy }) {
                     <button type="button" disabled={busy} onClick={() => adminActions.onEdit(item)}>
                         Rediger sak
                     </button>
+                    {/* Statusvelgeren viser siste lagrede status og sender valget videre til App. */}
                     <label>
                         Status{' '}
                         <select disabled={busy} value={item.status} onChange={handleChangeStatus}>
@@ -73,6 +76,7 @@ function CaseCard({ item, adminActions, onSendMessage, busy }) {
                     </button>
                 </div>
             )}
+            {/* Begge roller bruker samme skjema. Etiketten viser mottakeren, og feltene deaktiveres mens en handling pågår. */}
             <form className="case-message-form" onSubmit={handleSendMessage}>
                 <label htmlFor={messageFieldId}>
                     {adminActions ? 'Melding til sakseier' : 'Melding til brukerstøtte'}
