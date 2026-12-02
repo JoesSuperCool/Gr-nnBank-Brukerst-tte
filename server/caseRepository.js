@@ -4,9 +4,12 @@ import { db } from './database.js'
 // Denne faste identiteten brukes for saker og meldinger som brukerstøtte oppretter.
 export const supportAuthor = 'support@network'
 
+// Bruk samme felter i oppslag og lister. Navnet lagres separat fra eiernøkkelen som styrer tilgang.
+const caseFields = 'id, requester_name AS requesterName, title, description, status'
+
 // Henter saksfeltene etter ID. Spørringen gir undefined hvis saken mangler.
 function getCase(id) {
-    return db.prepare('SELECT id, title, description, status FROM cases WHERE id = ?').get(id)
+    return db.prepare(`SELECT ${caseFields} FROM cases WHERE id = ?`).get(id)
 }
 
 // Returnerer true når saks-ID og eiernøkkel matcher samme rad. API-et bruker svaret ved innsending av meldinger.
@@ -31,19 +34,20 @@ function listCases(owner, isAdmin) {
     if (!isAdmin && !owner) return []
 
     const items = isAdmin
-        ? db.prepare('SELECT id, title, description, status FROM cases ORDER BY id DESC').all()
-        : db.prepare('SELECT id, title, description, status FROM cases WHERE owner = ? ORDER BY id DESC').all(owner)
+        ? db.prepare(`SELECT ${caseFields} FROM cases ORDER BY id DESC`).all()
+        : db.prepare(`SELECT ${caseFields} FROM cases WHERE owner = ? ORDER BY id DESC`).all(owner)
     // Meldinger legges på hver synlig sak i innsettingsrekkefølge.
     const messages = db.prepare(`SELECT ${messageFields} FROM messages WHERE case_id = ? ORDER BY id`)
     return items.map(item => ({ ...item, messages: messages.all(item.id) }))
 }
 
-function createCase(owner, title, description) {
+function createCase(owner, requesterName, title, description) {
     // Oppretter eierkontoen ved behov for å oppfylle fremmednøkkelen.
     db.prepare("INSERT OR IGNORE INTO accounts (username, password, role) VALUES (?, '', 'user')")
         .run(owner)
-    const { lastInsertRowid } = db.prepare('INSERT INTO cases (owner, title, description) VALUES (?, ?, ?)')
-        .run(owner, title, description)
+    // Lagre navnet sammen med de øvrige saksfeltene.
+    const { lastInsertRowid } = db.prepare('INSERT INTO cases (owner, requester_name, title, description) VALUES (?, ?, ?, ?)')
+        .run(owner, requesterName, title, description)
     // Leser tilbake saks-ID og standardstatus fra databasen.
     return { ...getCase(lastInsertRowid), messages: [] }
 }
@@ -60,9 +64,9 @@ function addMessage(id, author, message) {
 }
 
 // Skriver ferdig validerte verdier og leser saken tilbake for å returnere det som står i databasen.
-function updateCase(id, title, description, status) {
-    db.prepare('UPDATE cases SET title = ?, description = ?, status = ? WHERE id = ?')
-        .run(title, description, status, id)
+function updateCase(id, requesterName, title, description, status) {
+    db.prepare('UPDATE cases SET requester_name = ?, title = ?, description = ?, status = ? WHERE id = ?')
+        .run(requesterName, title, description, status, id)
     return getCase(id)
 }
 

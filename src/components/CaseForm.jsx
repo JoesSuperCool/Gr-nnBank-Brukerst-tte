@@ -8,10 +8,17 @@ function CaseForm({ editingCase, busy, onSave, onCancel }) {
         event.preventDefault()
         const form = event.currentTarget
         const fields = new FormData(form)
-        const saved = await onSave({
+        const requesterName = fields.get('requesterName').trim()
+        const values = {
             title: fields.get('title'),
             description: fields.get('description')
-        })
+        }
+
+        // Eldre saker uten navn kan redigeres uten at brukerstøtte fyller inn et ukjent navn.
+        if (requesterName || !editingCase || editingCase.requesterName) {
+            values.requesterName = requesterName
+        }
+        const saved = await onSave(values)
 
         // Tømmer feltene når App bekrefter at serveren har lagret saken.
         if (saved) {
@@ -23,6 +30,17 @@ function CaseForm({ editingCase, busy, onSave, onCancel }) {
         <form className="case-form" onSubmit={handleSubmit}>
             {/* Overskriften og lagringsknappen følger samme opprettings- eller redigeringsmodus. */}
             <h2>{editingCase ? 'Rediger sak' : 'Opprett ny sak'}</h2>
+
+            {/* Navnet er påkrevd ved oppretting. Ved redigering kan et eksisterende navn korrigeres. */}
+            <label htmlFor="requesterName">Innsenders navn</label>
+            <input
+                id="requesterName"
+                name="requesterName"
+                autoComplete={editingCase ? 'off' : 'name'}
+                defaultValue={editingCase?.requesterName ?? ''}
+                maxLength={120}
+                required={!editingCase || Boolean(editingCase.requesterName)}
+            />
 
             {/* Viser de lagrede verdiene når en sak redigeres. */}
             <label htmlFor="title">Tittel</label>

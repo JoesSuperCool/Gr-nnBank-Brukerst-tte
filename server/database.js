@@ -23,6 +23,7 @@ db.exec(`
     CREATE TABLE IF NOT EXISTS cases (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         owner TEXT NOT NULL REFERENCES accounts(username),
+        requester_name TEXT,
         title TEXT NOT NULL,
         description TEXT NOT NULL,
         status TEXT NOT NULL DEFAULT 'Åpen'
@@ -36,3 +37,18 @@ db.exec(`
         created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
 `)
+
+// Eldre databaser mangler navnekolonnen. En skrivelås gjør at samtidige oppstarter sjekker og oppgraderer skjemaet én om gangen.
+db.exec('BEGIN IMMEDIATE')
+try {
+    const columns = db.prepare('PRAGMA table_info(cases)').all()
+    if (!columns.some(column => column.name === 'requester_name')) {
+        // Eksisterende saker får NULL fordi det opprinnelige innsendernavnet er ukjent.
+        db.exec('ALTER TABLE cases ADD COLUMN requester_name TEXT')
+    }
+    db.exec('COMMIT')
+} catch (error) {
+    // Rull tilbake skjemaendringen hvis oppgraderingen mislykkes.
+    db.exec('ROLLBACK')
+    throw error
+}

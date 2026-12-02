@@ -37,6 +37,8 @@ function CaseCard({ item, adminActions, onSendMessage, busy }) {
 
             </p>
             <h3>{item.title}</h3>
+            {/* Saker fra før navnefeltet ble innført vises med en egen tekst for manglende navn. */}
+            <p>Innsender: <strong>{item.requesterName ?? 'Ikke oppgitt'}</strong></p>
             <p className="case-text">{item.description}</p>
             <p>Status: <strong>{item.status}</strong></p>
 

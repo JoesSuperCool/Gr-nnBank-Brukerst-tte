@@ -98,11 +98,13 @@ function browserOwner(request, response, dev) {
 
 // Beholder verdiene for felter som mangler i forespørselen.
 function updateCase(item, body) {
+    // Statusendringer sender vanligvis bare status, så innsendernavnet beholdes hvis feltet mangler.
+    const requesterName = body.requesterName === undefined ? item.requesterName : requiredText(body.requesterName, 120)
     const title = body.title === undefined ? item.title : requiredText(body.title, 120)
     const description = body.description === undefined ? item.description : requiredText(body.description, 5000)
     const status = body.status === undefined ? item.status : body.status
     if (!caseStatuses.includes(status)) fail(400, 'Ugyldig saksstatus.')
-    return caseRepository.updateCase(item.id, title, description, status)
+    return caseRepository.updateCase(item.id, requesterName, title, description, status)
 }
 
 // Velger handling ut fra HTTP-metoden og adressen.
@@ -130,9 +132,11 @@ async function handleApi(request, response, path, dev) {
     // Nye saker får en eier og validerte tekstfelter. Svaret inneholder de lagrede verdiene.
     if (path === '/api/cases' && method === 'POST') {
         const owner = isAdmin ? supportAuthor : browserOwner(request, response, dev)
+        // Navnet er et påkrevd saksfelt. Tilgang styres fortsatt av eiernøkkelen og rollen.
+        const requesterName = requiredText(body.requesterName, 120)
         const title = requiredText(body.title, 120)
         const description = requiredText(body.description, 5000)
-        return send(response, 201, caseRepository.createCase(owner, title, description))
+        return send(response, 201, caseRepository.createCase(owner, requesterName, title, description))
     }
 
     // Leser saks-ID og eventuell meldingssti fra URL-en.
