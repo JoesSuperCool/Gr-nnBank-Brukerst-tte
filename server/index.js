@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { readFile } from 'node:fs/promises'
 import caseRepository, { supportAuthor } from './caseRepository.js'
 import { caseStatuses } from '../src/caseStatuses.js'
+import { casePriorities } from '../src/casePriorities.js'
 
 // I produksjon leveres filene fra Vite-bygget.
 const dist = resolve('dist')
@@ -140,7 +141,14 @@ function updateCase(item, body) {
     // Serveren sammenligner den endelige statusverdien med samme liste som brukes av
     // grensesnittet. En ukjent verdi avvises før saken skrives til databasen.
     if (!caseStatuses.includes(status)) fail(400, 'Ugyldig saksstatus.')
-    return caseRepository.updateCase(item.id, requesterName, title, description, status)
+    // Administratorens PATCH kan endre bare prioriteten. Når feltet mangler,
+    // beholdes den lagrede verdien, for eksempel ved et statusbytte.
+    const priority = body.priority === undefined ? item.priority : body.priority
+    if (!casePriorities.includes(priority)) {
+        fail(400, 'Ugyldig prioritet.')
+    }
+
+    return caseRepository.updateCase(item.id, requesterName, title, description, status, priority)
 }
 
 // Ruten velges ut fra kombinasjonen av metode og sti. Tilgang og felter sjekkes på serveren før

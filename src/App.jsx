@@ -4,6 +4,7 @@ import Header from './components/Header.jsx'
 import CaseForm from './components/CaseForm.jsx'
 import CaseList from './components/CaseList.jsx'
 import CaseFilter from './components/CaseFilter.jsx'
+import { casePriorities } from './casePriorities.js'
 import Footer from './components/Footer.jsx'
 import caseRepository from './repositories/caseRepository.js'
 
@@ -15,6 +16,7 @@ function App() {
     const [access, setAccess] = useState(null)
     const [cases, setCases] = useState([])
     const [selectedFilter, setSelectedFilter] = useState('Alle')
+    const [sortOrder, setSortOrder] = useState('newest')
     // Når editingCase er null, bruker skjemaet opprettingsmodus. Ellers fylles det med den valgte saken.
     const [editingCase, setEditingCase] = useState(null)
     const [error, setError] = useState('')
@@ -32,6 +34,16 @@ function App() {
 
         return caseItem.status === selectedFilter
     })
+
+    // filter gir en ny liste. Sorteringen lar state være i opprinnelig rekkefølge,
+    // og saker med lik prioritet beholder rekkefølgen fra serveren.
+    if (isAdmin && sortOrder === 'priority') {
+        filteredCases.sort((firstCase, secondCase) => {
+            const firstRank = casePriorities.indexOf(firstCase.priority)
+            const secondRank = casePriorities.indexOf(secondCase.priority)
+            return firstRank - secondRank
+        })
+    }
 
     // Effekten laster data fra API-et etter at React har montert siden. Den tomme
     // avhengighetslisten gjør at endring av filter eller skjemafelt ikke starter innlastingen på
@@ -143,6 +155,12 @@ function App() {
         return runAction(() => updateCase(id, { status }))
     }
 
+    // Send bare prioriteten som endres. Når serveren svarer, oppdaterer
+    // updateCase saken, og listen sorteres på nytt hvis prioritet er valgt.
+    function handleChangePriority(id, priority) {
+        return runAction(() => updateCase(id, { priority }))
+    }
+
     // App venter på svar fra serveren før filter fjerner saken med den aktuelle ID-en. Resten av
     // listen beholdes i samme rekkefølge.
     function handleRemoveCase(id) {
@@ -181,6 +199,7 @@ function App() {
     const adminActions = isAdmin ? {
         onEdit: setEditingCase,
         onChangeStatus: handleChangeStatus,
+        onChangePriority: handleChangePriority,
         onRemove: handleRemoveCase
     } : null
 
@@ -223,6 +242,16 @@ function App() {
                             Oppdater saksoversikt
                         </button>
                         <CaseFilter filter={selectedFilter} setFilter={setSelectedFilter} />
+                        {/* Sorteringen gjelder sakene som passer det valgte statusfilteret. */}
+                        {isAdmin && (
+                            <label>
+                                Sorter saker{' '}
+                                <select value={sortOrder} onChange={event => setSortOrder(event.target.value)}>
+                                    <option value="newest">Nyeste først</option>
+                                    <option value="priority">Høyeste prioritet først</option>
+                                </select>
+                            </label>
+                        )}
                         <CaseList
                             cases={filteredCases}
                             adminActions={adminActions}

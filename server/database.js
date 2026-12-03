@@ -26,6 +26,7 @@ db.exec(`
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         owner TEXT NOT NULL REFERENCES accounts(username),
         requester_name TEXT,
+        priority TEXT NOT NULL DEFAULT 'Middels',
         title TEXT NOT NULL,
         description TEXT NOT NULL,
         status TEXT NOT NULL DEFAULT 'Åpen'
@@ -55,7 +56,13 @@ try {
         // Eksisterende saker får NULL fordi det opprinnelige innsendernavnet er ukjent.
         db.exec('ALTER TABLE cases ADD COLUMN requester_name TEXT')
     }
-    // Når sjekken og en eventuell endring er ferdige, frigir COMMIT skrivelåsen.
+    // Eldre saker får Middels når kolonnen legges til. Nye saker får samme
+    // standardverdi ved innsetting, også når en vanlig bruker oppretter saken.
+    if (!columns.some(column => column.name === 'priority')) {
+        db.exec("ALTER TABLE cases ADD COLUMN priority TEXT NOT NULL DEFAULT 'Middels'")
+    }
+
+    // Når sjekkene og eventuelle endringer er ferdige, frigir COMMIT skrivelåsen.
     db.exec('COMMIT')
 // En feil i skjemasjekken eller endringen fører til rollback. Feilen kastes videre, slik at
 // serveren ikke fortsetter med et uavklart databaseskjema.

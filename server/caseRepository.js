@@ -6,7 +6,7 @@ export const supportAuthor = 'support@network'
 
 // Bruk samme felter i oppslag og lister. Navnet lagres separat fra eiernøkkelen som styrer tilgang.
 // SQL-aliaset gjør requester_name tilgjengelig som requesterName i JavaScript og API-svar.
-const caseFields = 'id, requester_name AS requesterName, title, description, status'
+const caseFields = 'id, requester_name AS requesterName, title, description, status, priority'
 
 // Oppslaget henter kolonnene som API-et trenger for én bestemt ID. SQLite returnerer undefined når
 // det ikke finnes en rad, og ruten kan bruke det til å velge 404.
@@ -89,9 +89,9 @@ function addMessage(id, author, message) {
 
 // Repositoryet får ferdig validerte felt fra API-et og skriver dem til raden som matcher ID-en.
 // getCase leser resultatet slik det faktisk står i databasen.
-function updateCase(id, requesterName, title, description, status) {
-    db.prepare('UPDATE cases SET requester_name = ?, title = ?, description = ?, status = ? WHERE id = ?')
-        .run(requesterName, title, description, status, id)
+function updateCase(id, requesterName, title, description, status, priority) {
+    db.prepare('UPDATE cases SET requester_name = ?, title = ?, description = ?, status = ?, priority = ? WHERE id = ?')
+        .run(requesterName, title, description, status, priority, id)
     return getCase(id)
 }
 

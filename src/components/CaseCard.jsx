@@ -1,4 +1,5 @@
 ﻿import { caseStatuses } from '../caseStatuses.js'
+import { casePriorities } from '../casePriorities.js'
 import '../css/CaseCard.css'
 
 // Kortet viser én sak og sender hendelser videre til App med saks-ID. adminActions gir tilgang til
@@ -83,6 +84,17 @@ function CaseCard({ item, adminActions, onSendMessage, busy }) {
                         Status{' '}
                         <select disabled={busy} value={item.status} onChange={handleChangeStatus}>
                             {caseStatuses.map(status => <option key={status}>{status}</option>)}
+                        </select>
+                    </label>
+                    {/* Velgeren viser lagret prioritet og sender ID og nytt valg til App. */}
+                    <label>
+                        Prioritet{' '}
+                        <select
+                            disabled={busy}
+                            value={item.priority}
+                            onChange={event => adminActions.onChangePriority(item.id, event.target.value)}
+                        >
+                            {casePriorities.map(priority => <option key={priority}>{priority}</option>)}
                         </select>
                     </label>
                     <button type="button" disabled={busy} onClick={handleRemove}>
