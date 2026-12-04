@@ -1,10 +1,30 @@
-﻿/* Velger section-elementet som CaseList viser sine kort og tomtilstand i. */
+﻿/*
+ * Velger section-elementet som CaseList viser sine kort og tomtilstand i.
+ * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
+ * elementet. Det avgrenser reglene til riktig komponent.
+ */
 .case-list {
-    /* Gjør sakslisten til en flex-beholder. */
+    /*
+     * Gjør sakslisten til en flex-beholder.
+     * Verdien endrer formateringskonteksten til elementets barn. Videre regler for plassering og avstand bruker
+     * derfor aksene eller radene til denne layoutmodellen.
+     */
     display: flex;
-    /* Setter vertikal hovedakse slik at hvert sakskort får sin egen rad. */
+    /*
+     * Setter vertikal hovedakse slik at hvert sakskort får sin egen rad.
+     * Verdien bestemmer hovedaksen i flex-beholderen. Barnas plassering og egenskaper som flex-grow følger
+     * denne aksen.
+     */
     flex-direction: column;
-    /* Holder 15 pikslers avstand mellom listeelementene uten egen marg på kortene. */
+    /*
+     * Holder 15 pikslers avstand mellom listeelementene uten egen marg på kortene.
+     * Mellomrommet tilhører beholderen og kommer bare mellom elementene eller radene. Første og siste barn får
+     * ingen ekstra ytterkant fra gap.
+     */
     gap: 15px;
-/* Avslutter regelblokken for .case-list. */
+/*
+ * Avslutter regelblokken for .case-list.
+ * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
+ * blokken knyttes til velgeren foran dens egen åpning.
+ */
 }

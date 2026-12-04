@@ -1,54 +1,156 @@
-﻿/* Treffer det ytterste div-elementet som App gjengir rundt topptekst, hovedinnhold og bunntekst. */
+﻿/*
+ * Treffer det ytterste div-elementet som App gjengir rundt topptekst, hovedinnhold og bunntekst.
+ * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
+ * elementet. Det avgrenser reglene til riktig komponent.
+ */
 .app {
-    /* Setter minste høyde til én vindushøyde slik at siden kan fylle skjermen selv med få saker. */
+    /*
+     * Setter minste høyde til én vindushøyde slik at siden kan fylle skjermen selv med få saker.
+     * Dette er en nedre grense, så mer innhold kan øke høyden. Enheten bestemmer om grensen følger
+     * vindushøyden, rotens skriftstørrelse eller et fast pikselmål.
+     */
     min-height: 100vh;
-    /* Gjør beholderen til en flex-layout som kan fordele plass mellom hoveddelene. */
+    /*
+     * Gjør beholderen til en flex-layout som kan fordele plass mellom hoveddelene.
+     * Verdien endrer formateringskonteksten til elementets barn. Videre regler for plassering og avstand bruker
+     * derfor aksene eller radene til denne layoutmodellen.
+     */
     display: flex;
-    /* Legger topptekst, hovedinnhold og bunntekst i kolonne med vertikal hovedakse. */
+    /*
+     * Legger topptekst, hovedinnhold og bunntekst i kolonne med vertikal hovedakse.
+     * Verdien bestemmer hovedaksen i flex-beholderen. Barnas plassering og egenskaper som flex-grow følger
+     * denne aksen.
+     */
     flex-direction: column;
-/* Avslutter regelblokken for .app. */
+/*
+ * Avslutter regelblokken for .app.
+ * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
+ * blokken knyttes til velgeren foran dens egen åpning.
+ */
 }
 
-/* Treffer main-elementet som App bruker rundt skjemaet og saksoversikten. */
+/*
+ * Treffer main-elementet som App bruker rundt skjemaet og saksoversikten.
+ * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
+ * elementet. Det avgrenser reglene til riktig komponent.
+ */
 .main {
-    /* Bruker 90 prosent av forelderens bredde og gir dermed rom på sidene. */
+    /*
+     * Bruker 90 prosent av forelderens bredde og gir dermed rom på sidene.
+     * Målet gjelder selve boksen med padding og kant gjennom border-box. Prosentmål beregnes ut fra den
+     * omsluttende bredden.
+     */
     width: 90%;
-    /* Begrenses til 1000 piksler selv når 90 prosent av vinduet er bredere. */
+    /*
+     * Begrenses til 1000 piksler selv når 90 prosent av vinduet er bredere.
+     * Denne øvre grensen brukes sammen med vanlig width. Hvis width gir større bredde, vinner max-width og
+     * eventuell ledig plass fordeles fortsatt av margin.
+     */
     max-width: 1000px;
-    /* Gir 30 piksler over og under. auto deler ledig sideplass likt og sentrerer innholdet. */
+    /*
+     * Gir 30 piksler over og under. auto deler ledig sideplass likt og sentrerer innholdet.
+     * Margin ligger utenfor boksen. Med ett mål gjelder det alle sider, med to mål styres vertikale og
+     * horisontale sider parvis, og med tre mål leses topp, sider og bunn.
+     */
     margin: 30px auto;
-    /* Lar hovedinnholdet vokse i flex-kolonnen slik at bunnteksten skyves mot bunnen ved kort innhold. */
+    /*
+     * Lar hovedinnholdet vokse i flex-kolonnen slik at bunnteksten skyves mot bunnen ved kort innhold.
+     * Ett tall i denne kortformen gir hovedinnholdet vekstfaktor 1. Siden det ligger mellom topp- og
+     * bunnteksten, tar det opp ledig plass langs den vertikale hovedaksen.
+     */
     flex: 1;
-/* Avslutter regelblokken for .main. */
+/*
+ * Avslutter regelblokken for .main.
+ * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
+ * blokken knyttes til velgeren foran dens egen åpning.
+ */
 }
 
-/* Treffer meldingsskjemaet i hvert CaseCard. */
+/*
+ * Treffer meldingsskjemaet i hvert CaseCard.
+ * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
+ * elementet. Det avgrenser reglene til riktig komponent.
+ */
 .case-message-form {
-    /* Bruker et rutenett til å legge etikett, tekstområde og knapp på hver sin rad. */
+    /*
+     * Bruker et rutenett til å legge etikett, tekstområde og knapp på hver sin rad.
+     * Verdien endrer formateringskonteksten til elementets barn. Videre regler for plassering og avstand bruker
+     * derfor aksene eller radene til denne layoutmodellen.
+     */
     display: grid;
-    /* Justerer rutenettelementene mot starten av raden, så blant annet knappen kan beholde sin naturlige bredde. */
+    /*
+     * Justerer rutenettelementene mot starten av raden, så blant annet knappen kan beholde sin naturlige
+     * bredde.
+     * Gjelder den horisontale aksen i dette rutenettet. start lar elementet ligge ved begynnelsen av cellen, og
+     * et eget breddemål kan fortsatt fylle cellen.
+     */
     justify-items: start;
-    /* Gir en halv rem mellom skjemaradene, målt mot rotens skriftstørrelse. */
+    /*
+     * Gir en halv rem mellom skjemaradene, målt mot rotens skriftstørrelse.
+     * Mellomrommet tilhører beholderen og kommer bare mellom elementene eller radene. Første og siste barn får
+     * ingen ekstra ytterkant fra gap.
+     */
     gap: 0.5rem;
-    /* Skiller skjemaet fra innholdet over med én rem utvendig avstand. */
+    /*
+     * Skiller skjemaet fra innholdet over med én rem utvendig avstand.
+     * Denne langsiden påvirker rommet utenfor boksen over elementet, mens innvendig luft og øvrige sider styres
+     * av sine egne regler.
+     */
     margin-top: 1rem;
-/* Avslutter regelblokken for .case-message-form. */
+/*
+ * Avslutter regelblokken for .case-message-form.
+ * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
+ * blokken knyttes til velgeren foran dens egen åpning.
+ */
 }
 
-/* Avgrenser følgende mål til tekstområdet i meldingsskjemaet. */
+/*
+ * Avgrenser følgende mål til tekstområdet i meldingsskjemaet.
+ * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
+ * elementet. Det avgrenser reglene til riktig komponent.
+ */
 .case-message-form textarea {
-    /* Lar tekstområdet fylle bredden på rutenettet. Global border-box regner padding og kant som del av bredden. */
+    /*
+     * Lar tekstområdet fylle bredden på rutenettet. Global border-box regner padding og kant som del av
+     * bredden.
+     * Målet gjelder selve boksen med padding og kant gjennom border-box. Prosentmål beregnes ut fra den
+     * omsluttende bredden.
+     */
     width: 100%;
-    /* Gir tekstområdet en minste høyde på fire rem. */
+    /*
+     * Gir tekstområdet en minste høyde på fire rem.
+     * Dette er en nedre grense, så mer innhold kan øke høyden. Enheten bestemmer om grensen følger
+     * vindushøyden, rotens skriftstørrelse eller et fast pikselmål.
+     */
     min-height: 4rem;
-/* Avslutter regelblokken for .case-message-form textarea. */
+/*
+ * Avslutter regelblokken for .case-message-form textarea.
+ * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
+ * blokken knyttes til velgeren foran dens egen åpning.
+ */
 }
 
-/* Treffer saksbeskrivelse og meldingstekst, som begge får klassen case-text i CaseCard. */
+/*
+ * Treffer saksbeskrivelse og meldingstekst, som begge får klassen case-text i CaseCard.
+ * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
+ * elementet. Det avgrenser reglene til riktig komponent.
+ */
 .case-text {
-    /* Bevarer mellomrom og linjeskift i teksten samtidig som nettleseren kan bryte linjer. */
+    /*
+     * Bevarer mellomrom og linjeskift i teksten samtidig som nettleseren kan bryte linjer.
+     * pre-wrap bevarer tekstens manuelle linjeskift og lar nettleseren legge inn ekstra brudd ved tilgjengelig
+     * bredde.
+     */
     white-space: pre-wrap;
-    /* Lar også ord uten naturlige bruddpunkter brytes når de ellers ville blitt for brede. */
+    /*
+     * Lar også ord uten naturlige bruddpunkter brytes når de ellers ville blitt for brede.
+     * Verdien anywhere gir ekstra bruddmuligheter i tekst med få naturlige delingspunkter, for eksempel et
+     * langt sammenhengende navn. Det reduserer horisontalt overløp.
+     */
     overflow-wrap: anywhere;
-/* Avslutter regelblokken for .case-text. */
+/*
+ * Avslutter regelblokken for .case-text.
+ * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
+ * blokken knyttes til velgeren foran dens egen åpning.
+ */
 }

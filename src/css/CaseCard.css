@@ -1,58 +1,163 @@
-﻿/* Treffer article-elementet CaseCard bruker til å omslutte en sak. */
+﻿/*
+ * Treffer article-elementet CaseCard bruker til å omslutte en sak.
+ * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
+ * elementet. Det avgrenser reglene til riktig komponent.
+ */
 .case-card {
-    /* Gir kortet en hvit bakgrunn mot sidens lysere grågrønne flate. */
+    /*
+     * Gir kortet en hvit bakgrunn mot sidens lysere grågrønne flate.
+     * Bakgrunnen males bak elementets eget innhold. Teksten holdes separat gjennom color, slik at hver av de to
+     * kan endres i aktive tilstander.
+     */
     background-color: white;
-    /* Tegner en heltrukken, lysegrå kant på én piksel rundt kortet. */
+    /*
+     * Tegner en heltrukken, lysegrå kant på én piksel rundt kortet.
+     * Dette er en kortform for tykkelse, strekstil og farge. Verdien none skjuler kanten, mens en synlig kant
+     * regnes inn i størrelsen med border-box.
+     */
     border: 1px solid #dddddd;
-    /* Avrunder kortets hjørner med en radius på åtte piksler. */
+    /*
+     * Avrunder kortets hjørner med en radius på åtte piksler.
+     * Radiusen runder kanten og bakgrunnsflaten i hjørnene. Den skaper ingen ekstra marg rundt elementet.
+     */
     border-radius: 8px;
-    /* Legger 20 piksler innvendig luft mellom kanten og saksinnholdet. */
+    /*
+     * Legger 20 piksler innvendig luft mellom kanten og saksinnholdet.
+     * Padding er innvendig avstand. Ett mål gjelder alle sider, mens to mål leses som vertikal og horisontal
+     * avstand. Den globale boksmodellen regner dette med i en oppgitt bredde.
+     */
     padding: 20px;
-    /* Tillater linjebrudd i lange ord som ellers ville strukket kortets innhold. */
+    /*
+     * Tillater linjebrudd i lange ord som ellers ville strukket kortets innhold.
+     * Verdien anywhere gir ekstra bruddmuligheter i tekst med få naturlige delingspunkter, for eksempel et
+     * langt sammenhengende navn. Det reduserer horisontalt overløp.
+     */
     overflow-wrap: anywhere;
-/* Avslutter regelblokken for .case-card. */
+/*
+ * Avslutter regelblokken for .case-card.
+ * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
+ * blokken knyttes til velgeren foran dens egen åpning.
+ */
 }
 
-/* Velger h3-overskrifter som ligger inne i kortet, der sakstittelen vises. */
+/*
+ * Velger h3-overskrifter som ligger inne i kortet, der sakstittelen vises.
+ * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
+ * elementet. Det avgrenser reglene til riktig komponent.
+ */
 .case-card h3 {
-    /* Gir tittelen samme mørkegrønne farge som appens hovedkontroller. */
+    /*
+     * Gir tittelen samme mørkegrønne farge som appens hovedkontroller.
+     * color påvirker tekst og kan arves av barn uten egen farge. En eksplisitt regel på et barn kan overstyre
+     * den arvede verdien.
+     */
     color: #145438;
-/* Avslutter regelblokken for .case-card h3. */
+/*
+ * Avslutter regelblokken for .case-card h3.
+ * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
+ * blokken knyttes til velgeren foran dens egen åpning.
+ */
 }
 
-/* Velger beholderen CaseCard viser rundt administratorhandlingene. */
+/*
+ * Velger beholderen CaseCard viser rundt administratorhandlingene.
+ * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
+ * elementet. Det avgrenser reglene til riktig komponent.
+ */
 .case-actions {
-    /* Plasserer kontrollene i en flex-rad før eventuell linjebryting. */
+    /*
+     * Plasserer kontrollene i en flex-rad før eventuell linjebryting.
+     * Verdien endrer formateringskonteksten til elementets barn. Videre regler for plassering og avstand bruker
+     * derfor aksene eller radene til denne layoutmodellen.
+     */
     display: flex;
-    /* Midtstiller kontrollenes høyder på tvers av raden. */
+    /*
+     * Midtstiller kontrollenes høyder på tvers av raden.
+     * Styrer tverraksen i flex-raden. center justerer kontroller med ulik høyde rundt samme midtlinje.
+     */
     align-items: center;
-    /* Lar kontrollene gå over flere rader hvis det er for liten bredde. */
+    /*
+     * Lar kontrollene gå over flere rader hvis det er for liten bredde.
+     * Ved wrap blir det mulig å danne flere flex-linjer. Dette samarbeider med gap slik at kontrollene beholder
+     * jevn avstand også på smal skjerm.
+     */
     flex-wrap: wrap;
-    /* Legger 10 piksler mellom kontrollene og mellom eventuelle rader. */
+    /*
+     * Legger 10 piksler mellom kontrollene og mellom eventuelle rader.
+     * Mellomrommet tilhører beholderen og kommer bare mellom elementene eller radene. Første og siste barn får
+     * ingen ekstra ytterkant fra gap.
+     */
     gap: 10px;
-/* Avslutter regelblokken for .case-actions. */
+/*
+ * Avslutter regelblokken for .case-actions.
+ * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
+ * blokken knyttes til velgeren foran dens egen åpning.
+ */
 }
 
-/* Velger bare knapper inne i raden med administratorhandlinger. */
+/*
+ * Velger bare knapper inne i raden med administratorhandlinger.
+ * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
+ * elementet. Det avgrenser reglene til riktig komponent.
+ */
 .case-actions button {
-    /* Gir 10 piksler innvendig luft oppe og nede og 15 på hver side. */
+    /*
+     * Gir 10 piksler innvendig luft oppe og nede og 15 på hver side.
+     * Padding er innvendig avstand. Ett mål gjelder alle sider, mens to mål leses som vertikal og horisontal
+     * avstand. Den globale boksmodellen regner dette med i en oppgitt bredde.
+     */
     padding: 10px 15px;
-    /* Gir knappen hvit normalbakgrunn. */
+    /*
+     * Gir knappen hvit normalbakgrunn.
+     * Bakgrunnen males bak elementets eget innhold. Teksten holdes separat gjennom color, slik at hver av de to
+     * kan endres i aktive tilstander.
+     */
     background-color: white;
-    /* Gir knappeteksten den samme grønnfargen som kanten. */
+    /*
+     * Gir knappeteksten den samme grønnfargen som kanten.
+     * color påvirker tekst og kan arves av barn uten egen farge. En eksplisitt regel på et barn kan overstyre
+     * den arvede verdien.
+     */
     color: #145438;
-    /* Tegner en grønn, heltrukken kant på én piksel. */
+    /*
+     * Tegner en grønn, heltrukken kant på én piksel.
+     * Dette er en kortform for tykkelse, strekstil og farge. Verdien none skjuler kanten, mens en synlig kant
+     * regnes inn i størrelsen med border-box.
+     */
     border: 1px solid #145438;
-    /* Avrunder knappens hjørner med fem pikslers radius. */
+    /*
+     * Avrunder knappens hjørner med fem pikslers radius.
+     * Radiusen runder kanten og bakgrunnsflaten i hjørnene. Den skaper ingen ekstra marg rundt elementet.
+     */
     border-radius: 5px;
-/* Avslutter regelblokken for .case-actions button. */
+/*
+ * Avslutter regelblokken for .case-actions button.
+ * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
+ * blokken knyttes til velgeren foran dens egen åpning.
+ */
 }
 
-/* Velger handlingsknappen mens pekeren befinner seg over den. */
+/*
+ * Velger handlingsknappen mens pekeren befinner seg over den.
+ * Kolonet starter pseudoklassen hover. Den skifter bare mens pekeren møter vilkåret, og den mer spesifikke
+ * regelen kan da overstyre grunnfargene.
+ */
 .case-actions button:hover {
-    /* Fyller knappen med grønt på hover, uten å endre mål eller plassering. */
+    /*
+     * Fyller knappen med grønt på hover, uten å endre mål eller plassering.
+     * Bakgrunnen males bak elementets eget innhold. Teksten holdes separat gjennom color, slik at hver av de to
+     * kan endres i aktive tilstander.
+     */
     background-color: #145438;
-    /* Bruker hvit tekst mot den grønne hover-bakgrunnen. */
+    /*
+     * Bruker hvit tekst mot den grønne hover-bakgrunnen.
+     * color påvirker tekst og kan arves av barn uten egen farge. En eksplisitt regel på et barn kan overstyre
+     * den arvede verdien.
+     */
     color: white;
-/* Avslutter regelblokken for .case-actions button:hover. */
+/*
+ * Avslutter regelblokken for .case-actions button:hover.
+ * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
+ * blokken knyttes til velgeren foran dens egen åpning.
+ */
 }

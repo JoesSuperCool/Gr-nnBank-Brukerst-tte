@@ -1,19 +1,54 @@
-﻿/* Treffer det semantiske footer-elementet i Footer. */
+﻿/*
+ * Treffer det semantiske footer-elementet i Footer.
+ * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
+ * elementet. Det avgrenser reglene til riktig komponent.
+ */
 .footer {
-    /* Gir bunnteksten den samme mørkegrønne bakgrunnen som toppteksten. */
+    /*
+     * Gir bunnteksten den samme mørkegrønne bakgrunnen som toppteksten.
+     * Bakgrunnen males bak elementets eget innhold. Teksten holdes separat gjennom color, slik at hver av de to
+     * kan endres i aktive tilstander.
+     */
     background-color: #145438;
-    /* Setter hvit tekstfarge som avsnittene arver fra beholderen. */
+    /*
+     * Setter hvit tekstfarge som avsnittene arver fra beholderen.
+     * color påvirker tekst og kan arves av barn uten egen farge. En eksplisitt regel på et barn kan overstyre
+     * den arvede verdien.
+     */
     color: white;
-    /* Sentrerer tekstlinjene horisontalt inne i bunnteksten. */
+    /*
+     * Sentrerer tekstlinjene horisontalt inne i bunnteksten.
+     * Justeringen påvirker tekst og annet inline-innhold på linjen. Den flytter ikke den ytre boksen.
+     */
     text-align: center;
-    /* Legger 20 piksler innvendig luft rundt bunntekstens innhold. */
+    /*
+     * Legger 20 piksler innvendig luft rundt bunntekstens innhold.
+     * Padding er innvendig avstand. Ett mål gjelder alle sider, mens to mål leses som vertikal og horisontal
+     * avstand. Den globale boksmodellen regner dette med i en oppgitt bredde.
+     */
     padding: 20px;
-/* Avslutter regelblokken for .footer. */
+/*
+ * Avslutter regelblokken for .footer.
+ * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
+ * blokken knyttes til velgeren foran dens egen åpning.
+ */
 }
 
-/* Velger avsnittene med bank- og systemnavn inne i bunnteksten. */
+/*
+ * Velger avsnittene med bank- og systemnavn inne i bunnteksten.
+ * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
+ * elementet. Det avgrenser reglene til riktig komponent.
+ */
 .footer p {
-    /* Setter fem pikslers utvendig marg på alle sider av hvert avsnitt. */
+    /*
+     * Setter fem pikslers utvendig marg på alle sider av hvert avsnitt.
+     * Margin ligger utenfor boksen. Med ett mål gjelder det alle sider, med to mål styres vertikale og
+     * horisontale sider parvis, og med tre mål leses topp, sider og bunn.
+     */
     margin: 5px;
-/* Avslutter regelblokken for .footer p. */
+/*
+ * Avslutter regelblokken for .footer p.
+ * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
+ * blokken knyttes til velgeren foran dens egen åpning.
+ */
 }
