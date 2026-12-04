@@ -1,36 +1,37 @@
-﻿/* Ordner statusfiltrene i en rad. */
-/*
- * Flex legger filterknappene på en rad så lenge bredden tillater det. flex-wrap flytter knapper
- * til neste rad, og bunnmargen skiller filteret fra sakslisten.
- */
+﻿/* Velger beholderen som CaseFilter fyller med statusknapper. */
 .case-filter {
+    /* Legger filterknappene i en flex-rad. */
     display: flex;
-    /* Knappene kan gå over flere linjer på smale skjermer. */
+    /* Lar knapper flyttes til en ny rad når bredden ikke strekker til. */
     flex-wrap: wrap;
+    /* Gir 10 pikslers avstand mellom knapper og eventuelle rader. */
     gap: 10px;
+    /* Legger 20 piksler mellom filtergruppen og innholdet som følger. */
     margin-bottom: 20px;
+/* Avslutter regelblokken for .case-filter. */
 }
 
-/*
- * Grunnregelen gir knappene felles størrelse rundt teksten samt grønn kant. Den samme knappen kan
- * få en annen bakgrunn og tekstfarge ved valg.
- */
+/* Avgrenser den felles knappestilen til knappene inne i statusfilteret. */
 .case-filter button {
-    /* Samme kant og bakgrunn på alle knappene gir et felles utgangspunkt før aktivt valg markeres. */
+    /* Bruker hvit bakgrunn på filterknappene i normaltilstanden. */
     background-color: white;
+    /* Bruker mørkegrønn tekst på den hvite bakgrunnen. */
     color: #145438;
+    /* Setter en heltrukken mørkegrønn kant på én piksel. */
     border: 1px solid #145438;
+    /* Avrunder hjørnene med en radius på fem piksler. */
     border-radius: 5px;
+    /* Legger 10 piksler vertikalt og 15 horisontalt inni hver knapp. */
     padding: 10px 15px;
+/* Avslutter regelblokken for .case-filter button. */
 }
 
-/* Gir den valgte filterknappen en annen farge. */
 
-/*
- * CaseFilter legger active på elementet som samsvarer med filterverdien i App. Denne regelen
- * endrer fargene slik at valgt knapp kan gjenkjennes i raden.
- */
+/* Treffer filterknappen som CaseFilter har gitt klassen active. */
 .case-filter .active {
+    /* Endrer bakgrunnen til grønn for å gjøre aktivt valg synlig. */
     background-color: #145438;
+    /* Bytter tekstfargen til hvit på den aktive knappens grønne bakgrunn. */
     color: white;
+/* Avslutter regelblokken for .case-filter .active. */
 }

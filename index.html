@@ -1,19 +1,26 @@
-﻿<!doctype html>
-<!-- Språkkoden forteller nettlesere og skjermlesere at siden bruker norsk bokmål. -->
+﻿<!-- Aktiverer nettleserens standardmodus for HTML5, som CSS-layouten bygger på. -->
+<!doctype html>
+<!-- Åpner dokumentet og setter norsk bokmål som språk for blant annet skjermlesere. -->
 <html lang="nb">
+  <!-- Åpner dokumenthodet med metadata og ressurser som gjelder hele siden. -->
   <head>
-    <!-- UTF-8 støtter norske tegn. Favicon vises blant annet i nettleserfanen. -->
+    <!-- Setter UTF-8 som tegnkoding for norske bokstaver og andre Unicode-tegn. -->
     <meta charset="UTF-8" />
+    <!-- Laster /favicon.svg som SVG-ikon for blant annet nettleserfanen. -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- Bruker enhetens bredde som grunnlag for layout på mobil. -->
+    <!-- Bruker enhetens bredde som viewport og starter med zoomfaktor 1. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Tittelen identifiserer appen i nettleserfanen og blant bokmerker. -->
+    <!-- Setter dokumenttittelen som vises i fanen og kan foreslås ved bokmerking. -->
     <title>GrønnBank brukerstøtte</title>
+  <!-- Avslutter dokumenthodet før det synlige innholdet. -->
   </head>
+  <!-- Åpner hoveddelen av HTML-dokumentet, der React monteres. -->
   <body>
-    <!-- React viser brukerstøttesystemet her. -->
+    <!-- Oppretter den tomme DOM-beholderen main.jsx finner med getElementById('root'). -->
     <div id="root"></div>
-    <!-- Modulinngangen starter React. Vite bygger den sammen med importene. -->
+    <!-- Laster main.jsx som en JavaScript-modul med støtte for ES-importer, som Vite håndterer. -->
     <script type="module" src="/src/main.jsx"></script>
+  <!-- Avslutter dokumentets body etter monteringspunktet og modulinngangen. -->
   </body>
+<!-- Lukker det ytterste html-elementet. -->
 </html>

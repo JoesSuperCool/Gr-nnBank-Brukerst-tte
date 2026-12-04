@@ -1,41 +1,39 @@
-﻿/* Globale innstillinger for hele nettsiden. */
-
-/*
- * Den universelle velgeren gir elementer samme boksmodell. border-box gjør at kant og innvendig
- * luft inngår i en eventuell oppgitt bredde.
- */
+﻿/* Den universelle velgeren lar alle elementer bruke samme boksmodell. */
 * {
-    /* Når et felt er satt til full bredde, inngår både kant og innvendig luft i bredden. */
+    /* border-box regner padding og kant som del av en oppgitt bredde og høyde. */
     box-sizing: border-box;
+/* Avslutter regelblokken for *. */
 }
 
-/*
- * Body setter standardfarger og skrifttype for siden. Når standardmargen fjernes, kan topp- og
- * bunntekstens bakgrunn gå helt ut til kanten.
- */
+/* Velger body for å sette sidens grunnleggende typografi og farger. */
 body {
-    /* Fjerner nettleserens standardmarg, slik at topp- og bunnteksten går ut til vinduskanten. */
+    /* Fjerner nettleserens standardmarg, slik at sidens bakgrunner når vinduskanten. */
     margin: 0;
+    /* Foretrekker Arial og faller tilbake til nettleserens sans-serif-skrift. */
     font-family: Arial, sans-serif;
+    /* Setter den lyse, grågrønne bakgrunnen som ligger bak hovedinnholdet. */
     background-color: #f3f5f4;
+    /* Setter en mørk grønnsvart standardfarge som tekst kan arve. */
     color: #202b25;
+/* Avslutter regelblokken for body. */
 }
 
-/*
- * Disse skjemakontrollene bruker sidens skrifttype og samme skriftstørrelse. Fellesregelen gir et
- * likt utgangspunkt for komponentenes mer spesifikke regler.
- */
+/* Starter en kommaseparert velgerliste med knapper. */
 button,
+/* Tar også med enlinjede input-felt i den samme regelen. */
 input,
+/* Tar med flerlinjede tekstområder før deklarasjonene begynner. */
 textarea {
+    /* Lar kontrollene arve forelderens skriftfamilie for å matche sideteksten. */
     font-family: inherit;
+    /* Setter en felles skriftstørrelse på 16 piksler for de tre kontrolltypene. */
     font-size: 16px;
+/* Avslutter regelblokken for textarea. */
 }
 
-/*
- * cursor endrer pekeren over knapper til en hånd. Det gir en synlig markering av at elementet er
- * en knapp uten å endre utseendet ellers.
- */
+/* Velger alle button-elementer på tvers av komponentene. */
 button {
+    /* Viser håndpeker over knapper for å synliggjøre klikkbare kontroller. */
     cursor: pointer;
+/* Avslutter regelblokken for button. */
 }

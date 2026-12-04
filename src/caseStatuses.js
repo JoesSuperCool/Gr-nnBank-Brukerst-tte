@@ -1,4 +1,2 @@
-﻿// Deler de gyldige statusene mellom serveren og nettsiden.
-// Denne listen bestemmer hvilke statuser serveren godtar, og hvilken rekkefølge grensesnittet
-// viser dem i. Endres listen her, bruker både filteret og statusvelgeren de nye valgene.
+﻿// Eksporterer de tre statusene som filteret, kortets statusvelger og serverens validering bruker.
 export const caseStatuses = ['Åpen', 'Under behandling', 'Avsluttet']

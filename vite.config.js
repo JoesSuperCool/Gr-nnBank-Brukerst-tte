@@ -1,48 +1,60 @@
-﻿// React-pluginen lar Vite bygge JSX og oppdatere komponenter under utvikling.
+﻿// Importerer React-pluginen som behandler JSX og støtter raske oppdateringer i nettleseren under utvikling.
 import react from '@vitejs/plugin-react'
+// Importerer defineConfig for å beskrive Vites konfigurasjonsobjekt.
 import { defineConfig } from 'vite'
 
-// Pluginen kobler saks-API-et til Vite i utvikling og ved lokal forhåndsvisning. Det gjør at
-// nettleseren kan bruke samme opphav for siden og API-forespørslene.
+// Definerer pluginen som kobler API-et til Vite uten å kreve en egen lytter for lokale API-kall.
 function localApi() {
-    // register mottar Vite-serveren og legger til en funksjon i mellomvarekjeden. Den samme
-    // registreringen brukes i begge Vite-modusene.
+    // Tar Vite-serveren og registrerer den samme mellomvaren for utvikling og forhåndsvisning.
     function register(server) {
-        // Mellomvaren får forespørselen, svarobjektet og next fra Vite. Den besvarer API-kall med
-        // serverens handle-funksjon og gir resten videre i kjeden.
+        // Legger inn en async-mellomvare som mottar forespørsel, svar og neste steg i kjeden.
         server.middlewares.use(async (request, response, next) => {
-            // Kontrollen ser om URL-en starter med API-prefikset. Andre forespørsler går til next,
-            // slik at Vite fortsatt kan levere siden, stilarkene og modulene.
+            // Sjekker om URL-en begynner med /api/. Valgfri kjeding gir undefined hvis URL-en mangler.
             if (!request.url?.startsWith('/api/')) {
+                // Lar neste Vite-mellomvare behandle stier som ikke tilhører API-et.
                 next()
+                // Avslutter denne mellomvaren etter next, slik at forespørselen ikke også behandles av API-koden.
                 return
+            // Avslutter vilkårsblokken. Neste steg ligger utenfor sjekken.
             }
 
+            // Setter import og API-kjøring under felles feilhåndtering.
             try {
-                // Importen åpner databasen ved første API-kall.
-                // true lar serveren bruke de lokale utviklingsreglene for API-et.
+                // Importerer servermodulen ved et API-kall og henter dens navngitte handle-eksport.
                 const { handle } = await import('./server/index.js')
+                // Venter på at handle behandler forespørselen. true velger API-ets lokale utviklingsregler.
                 await handle(request, response, true)
-            // Importen eller API-kjøringen kan feile før forespørselen er ferdig. next(error) lar
-            // Vite bruke den vanlige feilhåndteringen for mellomvare.
+            // Fanger både mislykket import og avviste løfter fra handle.
             } catch (error) {
+                // Gir Vite feilen gjennom next slik at Vites feilhåndtering overtar.
                 next(error)
+            // Avslutter håndteringen av feilen.
             }
+        // Lukker funksjonsblokken eller objektet og fullfører kallet.
         })
+    // Avslutter funksjonen register.
     }
 
-    // Gir pluginen et navn og kobler mellomvaren til begge Vite-modusene.
+    // Returnerer pluginobjektet med navn og registreringspunkter.
     return {
+        // Setter navnet Vite bruker til å identifisere API-pluginen.
         name: 'gronnbank-local-api',
-        // Begge Vite-modusene registrerer samme kode, slik at API-et fungerer med både kildekode og lokalt bygg.
+        // Ber utviklingsserveren kjøre register når den konfigureres.
         configureServer: register,
+        // Ber forhåndsvisningsserveren registrere samme mellomvare for den bygde versjonen.
         configurePreviewServer: register
+    // Avslutter blokken eller objektet som ble åpnet på dette nivået.
     }
+// Avslutter funksjonen localApi.
 }
 
-// Begge lokale servere lytter bare på loopback-adressen.
+// Eksporterer Vite-konfigurasjonen med plugins og vert for begge lokale servermodi.
 export default defineConfig({
+    // Kjører pluginfabrikkene for React og det lokale API-et og gir Vite resultatene i en liste.
     plugins: [react(), localApi()],
+    // Binder utviklingsserveren til den lokale IPv4-loopbackadressen.
     server: { host: '127.0.0.1' },
+    // Bruker samme lokale vert for Vites forhåndsvisning av bygget.
     preview: { host: '127.0.0.1' }
+// Lukker funksjonsblokken eller objektet og fullfører kallet.
 })

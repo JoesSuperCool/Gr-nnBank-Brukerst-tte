@@ -1,13 +1,10 @@
-﻿/* Plasserer sakene under hverandre. */
-
-/*
- * Listen legger sakskortene under hverandre. gap legger avstand mellom kortene, så hvert kort
- * slipper å definere sin egen ytre marg.
- */
+﻿/* Velger section-elementet som CaseList viser sine kort og tomtilstand i. */
 .case-list {
+    /* Gjør sakslisten til en flex-beholder. */
     display: flex;
+    /* Setter vertikal hovedakse slik at hvert sakskort får sin egen rad. */
     flex-direction: column;
-    /* Holder jevn avstand mellom kortene uavhengig av innholdet. */
-    /* Avstanden styres av listen. Det siste kortet trenger derfor ingen egen bunnmarg. */
+    /* Holder 15 pikslers avstand mellom listeelementene uten egen marg på kortene. */
     gap: 15px;
+/* Avslutter regelblokken for .case-list. */
 }

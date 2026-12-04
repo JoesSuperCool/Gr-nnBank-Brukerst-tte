@@ -1,67 +1,71 @@
-﻿/* Gir skjemaet en egen boks med luft mellom feltene. */
-/*
- * Flex med kolonner legger etiketter, felt og knapper under hverandre. gap gir avstand mellom
- * barna, mens padding skiller innholdet fra kanten på den hvite boksen.
- */
+﻿/* Treffer form-elementet CaseForm bruker til både oppretting og redigering. */
 .case-form {
+    /* Aktiverer flex-layout for skjemaets direkte barn. */
     display: flex;
-    /* Etikettene ligger over feltene. gap gir samme avstand mellom hvert element i skjemaet. */
+    /* Legger overskrift, etiketter, felt og knapper under hverandre. */
     flex-direction: column;
+    /* Gir 12 piksler mellom hvert par av naboelementer i kolonnen. */
     gap: 12px;
+    /* Legger den hvite skjemaflaten over sidens grågrønne bakgrunn. */
     background-color: white;
+    /* Gir 25 piksler mellom skjemainnholdet og rammen. */
     padding: 25px;
+    /* Tegner en heltrukken grå ramme på én piksel. */
     border: 1px solid #dddddd;
+    /* Avrunder skjemaets ramme og bakgrunn med åtte pikslers radius. */
     border-radius: 8px;
+    /* Skiller skjemaet fra saksoversikten med en bunnmarg på 30 piksler. */
     margin-bottom: 30px;
+/* Avslutter regelblokken for .case-form. */
 }
 
-/*
- * Skjemaets overskrift står øverst i boksen. Null toppmarg gjør at avstanden over overskriften
- * styres av boksens padding.
- */
+/* Treffer overskriften inne i skjemaet. */
 .case-form h2 {
+    /* Fjerner toppmargen, slik at innvendig luft fra skjemaets padding gir avstanden over tittelen. */
     margin-top: 0;
+/* Avslutter regelblokken for .case-form h2. */
 }
 
-/*
- * Tekstfelt og tekstområde får samme padding, kant og avrunding. Kommaet samler velgerne, slik at
- * de deler disse egenskapene.
- */
+/* Velger input inne i skjemaet. Kommaet legger neste velger til samme regel. */
 .case-form input,
-/*
- * Minstehøyden gir plass til en beskrivelse over flere linjer. resize begrenser manuell endring
- * til høyden, slik at feltet holder seg innenfor skjemaets bredde.
- */
+/* Legger textarea inne i skjemaet til den samme regelen. */
 .case-form textarea {
+    /* Gir tekstinnholdet 12 piksler innvendig luft til feltets kant. */
     padding: 12px;
+    /* Tegner en heltrukken, lysegrå kant på én piksel rundt begge felttyper. */
     border: 1px solid #cccccc;
+    /* Avrunder hjørnene på begge felttyper med fem piksler. */
     border-radius: 5px;
+/* Avslutter regelblokken for .case-form textarea. */
 }
 
-/* Gir beskrivelsen plass til flere linjer fra start. */
+/* Avgrenser neste regel til det flerlinjede beskrivelsesfeltet. */
 .case-form textarea {
+    /* Gir beskrivelsesfeltet minst 100 pikslers høyde fra start. */
     min-height: 100px;
-    /* Brukeren kan gjøre feltet høyere innenfor skjemabredden. */
-    /* Vertikal endring gir plass til lengre beskrivelser uten at feltet går utenfor kortet. */
+    /* Lar feltet endres i høyden mens bredden fortsatt følger skjemaet. */
     resize: vertical;
+/* Avslutter regelblokken for .case-form textarea. */
 }
 
-/*
- * Skjemaknappene bruker grønn bakgrunn og hvit tekst. Padding gir klikkeflate rundt teksten, mens
- * avrundingen følger resten av skjemaet.
- */
+/* Treffer lagringsknappen og eventuell avbrytknapp inne i skjemaet. */
 .case-form button {
+    /* Legger mørkegrønn bakgrunn på skjemaknappene. */
     background-color: #145438;
+    /* Gjør knappeteksten hvit mot den grønne bakgrunnen. */
     color: white;
+    /* Fjerner nettleserens standardramme på disse knappene. */
     border: none;
+    /* Avrunder knappene med fem pikslers radius, som på tekstfeltene. */
     border-radius: 5px;
+    /* Gir 12 pikslers innvendig luft på alle sider av knappeteksten. */
     padding: 12px;
+/* Avslutter regelblokken for .case-form button. */
 }
 
-/*
- * Pekeren over knappen utløser en lysere grønnfarge. Fargebyttet gir respons uten å flytte de
- * andre feltene.
- */
+/* Treffer en skjemaknapp når pekeren er over den. */
 .case-form button:hover {
+    /* Bytter til en lysere grønnfarge mens pekeren står over knappen. */
     background-color: #287a50;
+/* Avslutter regelblokken for .case-form button:hover. */
 }

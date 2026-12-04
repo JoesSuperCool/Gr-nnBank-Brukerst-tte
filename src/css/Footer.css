@@ -1,21 +1,19 @@
-﻿/* Setter farger og avstand i bunnteksten. */
-/*
- * Bunnteksten gir sidens avslutning samme grønnfarge som toppteksten. Begge linjene midtstilles
- * gjennom text-align på beholderen.
- */
+﻿/* Treffer det semantiske footer-elementet i Footer. */
 .footer {
+    /* Gir bunnteksten den samme mørkegrønne bakgrunnen som toppteksten. */
     background-color: #145438;
+    /* Setter hvit tekstfarge som avsnittene arver fra beholderen. */
     color: white;
-    /* Begge tekstlinjene får samme midtstilling gjennom den ytre footeren. */
+    /* Sentrerer tekstlinjene horisontalt inne i bunnteksten. */
     text-align: center;
+    /* Legger 20 piksler innvendig luft rundt bunntekstens innhold. */
     padding: 20px;
+/* Avslutter regelblokken for .footer. */
 }
 
-/*
- * Hvert avsnitt får lik margin rundt teksten. Den lille margen holder de to linjene samlet
- * innenfor bunntekstens større padding.
- */
+/* Velger avsnittene med bank- og systemnavn inne i bunnteksten. */
 .footer p {
-    /* Avsnittene får små marger, mens bunntekstens padding gir større avstand til ytterkanten. */
+    /* Setter fem pikslers utvendig marg på alle sider av hvert avsnitt. */
     margin: 5px;
+/* Avslutter regelblokken for .footer p. */
 }

@@ -1,54 +1,58 @@
-﻿/* Gir hver sak en hvit boks med kant og innvendig luft. */
-/*
- * Bakgrunn, kant og avrunding markerer hvor ett kort slutter og det neste begynner. Padding gir
- * teksten avstand til kanten, og lange ord kan brytes.
- */
+﻿/* Treffer article-elementet CaseCard bruker til å omslutte en sak. */
 .case-card {
+    /* Gir kortet en hvit bakgrunn mot sidens lysere grågrønne flate. */
     background-color: white;
+    /* Tegner en heltrukken, lysegrå kant på én piksel rundt kortet. */
     border: 1px solid #dddddd;
+    /* Avrunder kortets hjørner med en radius på åtte piksler. */
     border-radius: 8px;
+    /* Legger 20 piksler innvendig luft mellom kanten og saksinnholdet. */
     padding: 20px;
-    /* Lange titler og navn kan brytes for å holde kortet innenfor kolonnen. */
+    /* Tillater linjebrudd i lange ord som ellers ville strukket kortets innhold. */
     overflow-wrap: anywhere;
+/* Avslutter regelblokken for .case-card. */
 }
 
-/*
- * Velgeren gjelder saksoverskriften inne i kortet. Grønn tekst skiller tittelen visuelt fra
- * meldinger, status og beskrivelse.
- */
+/* Velger h3-overskrifter som ligger inne i kortet, der sakstittelen vises. */
 .case-card h3 {
+    /* Gir tittelen samme mørkegrønne farge som appens hovedkontroller. */
     color: #145438;
+/* Avslutter regelblokken for .case-card h3. */
 }
 
-/*
- * Flex legger knappene og statusvelgeren ved siden av hverandre når de får plass. flex-wrap lager
- * nye rader på smale skjermer, og gap holder avstanden jevn.
- */
+/* Velger beholderen CaseCard viser rundt administratorhandlingene. */
 .case-actions {
+    /* Plasserer kontrollene i en flex-rad før eventuell linjebryting. */
     display: flex;
+    /* Midtstiller kontrollenes høyder på tvers av raden. */
     align-items: center;
-    /* Når knappene og statusvelgeren ikke får plass side ved side, flyttes de til en ny rad. */
+    /* Lar kontrollene gå over flere rader hvis det er for liten bredde. */
     flex-wrap: wrap;
+    /* Legger 10 piksler mellom kontrollene og mellom eventuelle rader. */
     gap: 10px;
+/* Avslutter regelblokken for .case-actions. */
 }
 
-/*
- * Knappene får hvit bakgrunn, grønn kant og ekstra plass rundt teksten. Regelen gjelder bare
- * handlingsraden og påvirker derfor ikke meldingsknappen.
- */
+/* Velger bare knapper inne i raden med administratorhandlinger. */
 .case-actions button {
+    /* Gir 10 piksler innvendig luft oppe og nede og 15 på hver side. */
     padding: 10px 15px;
+    /* Gir knappen hvit normalbakgrunn. */
     background-color: white;
+    /* Gir knappeteksten den samme grønnfargen som kanten. */
     color: #145438;
+    /* Tegner en grønn, heltrukken kant på én piksel. */
     border: 1px solid #145438;
+    /* Avrunder knappens hjørner med fem pikslers radius. */
     border-radius: 5px;
+/* Avslutter regelblokken for .case-actions button. */
 }
 
-/*
- * Hover-regelen slår inn mens pekeren står over en handlingsknapp. Grønn bakgrunn og hvit tekst
- * gir synlig tilbakemelding uten at knappens størrelse endres.
- */
+/* Velger handlingsknappen mens pekeren befinner seg over den. */
 .case-actions button:hover {
+    /* Fyller knappen med grønt på hover, uten å endre mål eller plassering. */
     background-color: #145438;
+    /* Bruker hvit tekst mot den grønne hover-bakgrunnen. */
     color: white;
+/* Avslutter regelblokken for .case-actions button:hover. */
 }

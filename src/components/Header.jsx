@@ -1,20 +1,26 @@
-﻿import '../css/Header.css'
+﻿// Laster stilarket som gir toppteksten bakgrunn, typografi og innvendig avstand.
+import '../css/Header.css'
 
-// Header viser sidens hovedoverskrift og navnet på systemet. Den har ingen props fordi teksten er
-// den samme for alle roller og kan vises før API-et svarer.
+// Definerer den statiske toppkomponenten, som ikke trenger data fra API-et.
 function Header() {
 
+    // Returnerer JSX som skal vises øverst i App.
     return (
+        // Bruker det semantiske header-elementet med klassen som styrer utseendet.
         <header className="header">
 
-            {/* Banknavnet er dokumentets hovedoverskrift. */}
+            {/* Viser banknavnet som dokumentets hovedoverskrift. */}
             <h1>GrønnBank</h1>
 
-            {/* Undertittelen forklarer hvilket system siden tilhører. */}
+            {/* Viser systemnavnet som en beskrivende undertittel under hovedoverskriften. */}
             <p>Internt brukerstøttesystem</p>
 
+        {/* Lukker toppteksten etter innholdet. */}
         </header>
+    // Avslutter det parentesinnpakkede uttrykket.
     )
+// Avslutter funksjonen Header.
 }
 
+// Standardeksporterer Header slik at App kan vise den i samme posisjon for alle roller.
 export default Header

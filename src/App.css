@@ -1,56 +1,54 @@
-﻿/* Sørger for at footeren ligger nederst på siden. */
-
-/*
- * App blir en vertikal flexbeholder fra topptekst til bunntekst. min-height bruker vindushøyden
- * som minimum, mens ekstra innhold kan gjøre siden høyere.
- */
+﻿/* Treffer det ytterste div-elementet som App gjengir rundt topptekst, hovedinnhold og bunntekst. */
 .app {
-    /* Minstehøyden fyller vinduet på korte sider. Lengre sakslister kan øke høyden. */
+    /* Setter minste høyde til én vindushøyde slik at siden kan fylle skjermen selv med få saker. */
     min-height: 100vh;
+    /* Gjør beholderen til en flex-layout som kan fordele plass mellom hoveddelene. */
     display: flex;
+    /* Legger topptekst, hovedinnhold og bunntekst i kolonne med vertikal hovedakse. */
     flex-direction: column;
+/* Avslutter regelblokken for .app. */
 }
 
-/*
- * Bredden på 90 prosent gir luft på hver side, og max-width setter en øvre grense på store
- * skjermer. Auto-margene sentrerer hovedområdet, mens flex lar det fylle ledig høyde.
- */
+/* Treffer main-elementet som App bruker rundt skjemaet og saksoversikten. */
 .main {
+    /* Bruker 90 prosent av forelderens bredde og gir dermed rom på sidene. */
     width: 90%;
-    /* Prosentbredden gir luft på smale skjermer. Maksbredden begrenser linjelengden på brede skjermer. */
+    /* Begrenses til 1000 piksler selv når 90 prosent av vinduet er bredere. */
     max-width: 1000px;
+    /* Gir 30 piksler over og under. auto deler ledig sideplass likt og sentrerer innholdet. */
     margin: 30px auto;
-    /* Lar hovedområdet fylle ledig høyde og skyve bunnteksten ned på korte sider. */
+    /* Lar hovedinnholdet vokse i flex-kolonnen slik at bunnteksten skyves mot bunnen ved kort innhold. */
     flex: 1;
+/* Avslutter regelblokken for .main. */
 }
 
-/*
- * Grid legger etikett, tekstfelt og knapp på hver sin rad med fast mellomrom. justify-items holder
- * knappen ved venstrekanten, og margin-top skiller skjemaet fra saksinnholdet.
- */
+/* Treffer meldingsskjemaet i hvert CaseCard. */
 .case-message-form {
+    /* Bruker et rutenett til å legge etikett, tekstområde og knapp på hver sin rad. */
     display: grid;
-    /* Venstrejusteringen lar sendeknappen beholde sin egen bredde. Tekstfeltet overstyrer dette med width. */
+    /* Justerer rutenettelementene mot starten av raden, så blant annet knappen kan beholde sin naturlige bredde. */
     justify-items: start;
+    /* Gir en halv rem mellom skjemaradene, målt mot rotens skriftstørrelse. */
     gap: 0.5rem;
+    /* Skiller skjemaet fra innholdet over med én rem utvendig avstand. */
     margin-top: 1rem;
+/* Avslutter regelblokken for .case-message-form. */
 }
 
-/*
- * Bredden overstyrer gridens venstrejustering slik at tekstfeltet dekker raden. Minstehøyden gir
- * plass til flere linjer allerede før brukeren skriver.
- */
+/* Avgrenser følgende mål til tekstområdet i meldingsskjemaet. */
 .case-message-form textarea {
+    /* Lar tekstområdet fylle bredden på rutenettet. Global border-box regner padding og kant som del av bredden. */
     width: 100%;
+    /* Gir tekstområdet en minste høyde på fire rem. */
     min-height: 4rem;
+/* Avslutter regelblokken for .case-message-form textarea. */
 }
 
-/*
- * pre-wrap viser linjeskiftene fra teksten brukeren sendte inn. overflow-wrap lar lange
- * sammenhengende ord brytes når kortet blir smalt.
- */
+/* Treffer saksbeskrivelse og meldingstekst, som begge får klassen case-text i CaseCard. */
 .case-text {
-    /* Meldinger og beskrivelser bruker samme regel, slik at avsnitt fra tekstfeltet vises i kortet. */
+    /* Bevarer mellomrom og linjeskift i teksten samtidig som nettleseren kan bryte linjer. */
     white-space: pre-wrap;
+    /* Lar også ord uten naturlige bruddpunkter brytes når de ellers ville blitt for brede. */
     overflow-wrap: anywhere;
+/* Avslutter regelblokken for .case-text. */
 }

@@ -1,27 +1,24 @@
-﻿/* Setter farger og avstand i toppteksten. */
-/*
- * Toppteksten får en grønn flate med hvit tekst og plass rundt innholdet. Sideinnrykket er en
- * prosentandel av bredden og skalerer med vinduet.
- */
+﻿/* Treffer header-elementet som viser banknavn og systemnavn. */
 .header {
+    /* Fyller toppteksten med den mørkegrønne profilfargen. */
     background-color: #145438;
+    /* Setter hvit tekst som overskrift og avsnitt arver. */
     color: white;
-    /* Prosentverdien gir samme sideinnrykk som hovedinnholdet før det når maksbredden. */
+    /* Legger 25 piksler over og under innholdet og et sideinnrykk på fem prosent. */
     padding: 25px 5%;
+/* Avslutter regelblokken for .header. */
 }
 
-/*
- * Hovedoverskriftens standardmarg fjernes inne i toppteksten. Padding på beholderen bestemmer
- * avstanden fra teksten til kanten.
- */
+/* Avgrenser regelen til hovedoverskriften i toppteksten. */
 .header h1 {
+    /* Fjerner hovedoverskriftens standardmarger på alle fire sider. */
     margin: 0;
+/* Avslutter regelblokken for .header h1. */
 }
 
-/*
- * Avsnittet får bare en liten toppmarg for å skille undertittelen fra hovedoverskriften. Resten av
- * luftingen styres av topptekstens padding.
- */
+/* Velger undertittelen som er skrevet som et avsnitt i toppteksten. */
 .header p {
+    /* Setter åtte pikslers toppmarg og null på begge sider og nederst. */
     margin: 8px 0 0;
+/* Avslutter regelblokken for .header p. */
 }
