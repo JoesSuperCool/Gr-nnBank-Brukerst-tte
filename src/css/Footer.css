@@ -1,54 +1,17 @@
-﻿/*
- * Treffer det semantiske footer-elementet i Footer.
- * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
- * elementet. Det avgrenser reglene til riktig komponent.
- */
+﻿/* Treffer det semantiske footer-elementet i Footer. */
 .footer {
-    /*
-     * Gir bunnteksten den samme mørkegrønne bakgrunnen som toppteksten.
-     * Bakgrunnen males bak elementets eget innhold. Teksten holdes separat gjennom color, slik at hver av de to
-     * kan endres i aktive tilstander.
-     */
+    /* Gir bunnteksten den samme mørkegrønne bakgrunnen som toppteksten. */
     background-color: #145438;
-    /*
-     * Setter hvit tekstfarge som avsnittene arver fra beholderen.
-     * color påvirker tekst og kan arves av barn uten egen farge. En eksplisitt regel på et barn kan overstyre
-     * den arvede verdien.
-     */
+    /* Setter hvit tekstfarge som avsnittene arver fra beholderen. */
     color: white;
-    /*
-     * Sentrerer tekstlinjene horisontalt inne i bunnteksten.
-     * Justeringen påvirker tekst og annet inline-innhold på linjen. Den flytter ikke den ytre boksen.
-     */
+    /* Sentrerer tekstlinjene horisontalt inne i bunnteksten. */
     text-align: center;
-    /*
-     * Legger 20 piksler innvendig luft rundt bunntekstens innhold.
-     * Padding er innvendig avstand. Ett mål gjelder alle sider, mens to mål leses som vertikal og horisontal
-     * avstand. Den globale boksmodellen regner dette med i en oppgitt bredde.
-     */
+    /* Legger 20 piksler innvendig luft rundt bunntekstens innhold. */
     padding: 20px;
-/*
- * Avslutter regelblokken for .footer.
- * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
- * blokken knyttes til velgeren foran dens egen åpning.
- */
 }
 
-/*
- * Velger avsnittene med bank- og systemnavn inne i bunnteksten.
- * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
- * elementet. Det avgrenser reglene til riktig komponent.
- */
+/* Velger avsnittene med bank- og systemnavn inne i bunnteksten. */
 .footer p {
-    /*
-     * Setter fem pikslers utvendig marg på alle sider av hvert avsnitt.
-     * Margin ligger utenfor boksen. Med ett mål gjelder det alle sider, med to mål styres vertikale og
-     * horisontale sider parvis, og med tre mål leses topp, sider og bunn.
-     */
+    /* Setter fem pikslers utvendig marg på alle sider av hvert avsnitt. */
     margin: 5px;
-/*
- * Avslutter regelblokken for .footer p.
- * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
- * blokken knyttes til velgeren foran dens egen åpning.
- */
 }

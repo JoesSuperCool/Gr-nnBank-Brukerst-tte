@@ -1,103 +1,34 @@
-﻿/*
- * Velger beholderen som CaseFilter fyller med statusknapper.
- * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
- * elementet. Det avgrenser reglene til riktig komponent.
- */
+﻿/* Velger beholderen som CaseFilter fyller med statusknapper. */
 .case-filter {
-    /*
-     * Legger filterknappene i en flex-rad.
-     * Verdien endrer formateringskonteksten til elementets barn. Videre regler for plassering og avstand bruker
-     * derfor aksene eller radene til denne layoutmodellen.
-     */
+    /* Legger filterknappene i en flex-rad. */
     display: flex;
-    /*
-     * Lar knapper flyttes til en ny rad når bredden ikke strekker til.
-     * Ved wrap blir det mulig å danne flere flex-linjer. Dette samarbeider med gap slik at kontrollene beholder
-     * jevn avstand også på smal skjerm.
-     */
+    /* Lar knapper flyttes til en ny rad når bredden ikke strekker til. */
     flex-wrap: wrap;
-    /*
-     * Gir 10 pikslers avstand mellom knapper og eventuelle rader.
-     * Mellomrommet tilhører beholderen og kommer bare mellom elementene eller radene. Første og siste barn får
-     * ingen ekstra ytterkant fra gap.
-     */
+    /* Gir 10 pikslers avstand mellom knapper og eventuelle rader. */
     gap: 10px;
-    /*
-     * Legger 20 piksler mellom filtergruppen og innholdet som følger.
-     * Bunnmargen legges utenfor boksen og skaper avstand til det neste elementet i dokumentflyten.
-     */
+    /* Legger 20 piksler mellom filtergruppen og innholdet som følger. */
     margin-bottom: 20px;
-/*
- * Avslutter regelblokken for .case-filter.
- * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
- * blokken knyttes til velgeren foran dens egen åpning.
- */
 }
 
-/*
- * Avgrenser den felles knappestilen til knappene inne i statusfilteret.
- * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
- * elementet. Det avgrenser reglene til riktig komponent.
- */
+/* Avgrenser den felles knappestilen til knappene inne i statusfilteret. */
 .case-filter button {
-    /*
-     * Bruker hvit bakgrunn på filterknappene i normaltilstanden.
-     * Bakgrunnen males bak elementets eget innhold. Teksten holdes separat gjennom color, slik at hver av de to
-     * kan endres i aktive tilstander.
-     */
+    /* Bruker hvit bakgrunn på filterknappene i normaltilstanden. */
     background-color: white;
-    /*
-     * Bruker mørkegrønn tekst på den hvite bakgrunnen.
-     * color påvirker tekst og kan arves av barn uten egen farge. En eksplisitt regel på et barn kan overstyre
-     * den arvede verdien.
-     */
+    /* Bruker mørkegrønn tekst på den hvite bakgrunnen. */
     color: #145438;
-    /*
-     * Setter en heltrukken mørkegrønn kant på én piksel.
-     * Dette er en kortform for tykkelse, strekstil og farge. Verdien none skjuler kanten, mens en synlig kant
-     * regnes inn i størrelsen med border-box.
-     */
+    /* Setter en heltrukken mørkegrønn kant på én piksel. */
     border: 1px solid #145438;
-    /*
-     * Avrunder hjørnene med en radius på fem piksler.
-     * Radiusen runder kanten og bakgrunnsflaten i hjørnene. Den skaper ingen ekstra marg rundt elementet.
-     */
+    /* Avrunder hjørnene med en radius på fem piksler. */
     border-radius: 5px;
-    /*
-     * Legger 10 piksler vertikalt og 15 horisontalt inni hver knapp.
-     * Padding er innvendig avstand. Ett mål gjelder alle sider, mens to mål leses som vertikal og horisontal
-     * avstand. Den globale boksmodellen regner dette med i en oppgitt bredde.
-     */
+    /* Legger 10 piksler vertikalt og 15 horisontalt inni hver knapp. */
     padding: 10px 15px;
-/*
- * Avslutter regelblokken for .case-filter button.
- * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
- * blokken knyttes til velgeren foran dens egen åpning.
- */
 }
 
 
-/*
- * Treffer filterknappen som CaseFilter har gitt klassen active.
- * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
- * elementet. Det avgrenser reglene til riktig komponent.
- */
+/* Treffer filterknappen som CaseFilter har gitt klassen active. */
 .case-filter .active {
-    /*
-     * Endrer bakgrunnen til grønn for å gjøre aktivt valg synlig.
-     * Bakgrunnen males bak elementets eget innhold. Teksten holdes separat gjennom color, slik at hver av de to
-     * kan endres i aktive tilstander.
-     */
+    /* Endrer bakgrunnen til grønn for å gjøre aktivt valg synlig. */
     background-color: #145438;
-    /*
-     * Bytter tekstfargen til hvit på den aktive knappens grønne bakgrunn.
-     * color påvirker tekst og kan arves av barn uten egen farge. En eksplisitt regel på et barn kan overstyre
-     * den arvede verdien.
-     */
+    /* Bytter tekstfargen til hvit på den aktive knappens grønne bakgrunn. */
     color: white;
-/*
- * Avslutter regelblokken for .case-filter .active.
- * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
- * blokken knyttes til velgeren foran dens egen åpning.
- */
 }

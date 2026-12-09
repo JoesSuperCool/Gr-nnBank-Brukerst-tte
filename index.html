@@ -1,78 +1,23 @@
-﻿<!--
-    Aktiverer nettleserens standardmodus for HTML5, som CSS-layouten bygger på.
-    Taggen bygger et element. Navnet før egenskapene avgjør hvilket HTML-element eller hvilken
-    React-komponent som mottar verdiene og eventuelle barn.
- -->
+﻿<!-- Aktiverer nettleserens standardmodus for HTML5, som CSS-layouten bygger på. -->
 <!doctype html>
-<!--
-    Åpner dokumentet og setter norsk bokmål som språk for blant annet skjermlesere.
-    Taggen bygger et element. Navnet før egenskapene avgjør hvilket HTML-element eller hvilken
-    React-komponent som mottar verdiene og eventuelle barn.
- -->
+<!-- Åpner dokumentet og setter norsk bokmål som språk for blant annet skjermlesere. -->
 <html lang="nb">
-  <!--
-      Åpner dokumenthodet med metadata og ressurser som gjelder hele siden.
-      Taggen bygger et element. Navnet før egenskapene avgjør hvilket HTML-element eller hvilken
-      React-komponent som mottar verdiene og eventuelle barn.
-   -->
+  <!-- Åpner dokumenthodet med metadata og ressurser som gjelder hele siden. -->
   <head>
-    <!--
-        Setter UTF-8 som tegnkoding for norske bokstaver og andre Unicode-tegn.
-        meta legger metadata i dokumenthodet uten å vise en tekstlinje på siden. Navnet eller attributtet velger
-        innstillingen, og verdien leses av nettleseren under oppsett.
-     -->
+    <!-- Setter UTF-8 som tegnkoding for norske bokstaver og andre Unicode-tegn. -->
     <meta charset="UTF-8" />
-    <!--
-        Laster /favicon.svg som SVG-ikon for blant annet nettleserfanen.
-        rel forteller hvilken rolle ressursen har, type oppgir bildeformatet og href er stien som nettleseren
-        laster fra nettstedet.
-     -->
+    <!-- Laster /favicon.svg som SVG-ikon for blant annet nettleserfanen. -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!--
-        Bruker enhetens bredde som viewport og starter med zoomfaktor 1.
-        meta legger metadata i dokumenthodet uten å vise en tekstlinje på siden. Navnet eller attributtet velger
-        innstillingen, og verdien leses av nettleseren under oppsett.
-     -->
+    <!-- Bruker enhetens bredde som viewport og starter med zoomfaktor 1. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!--
-        Setter dokumenttittelen som vises i fanen og kan foreslås ved bokmerking.
-        Taggen bygger et element. Navnet før egenskapene avgjør hvilket HTML-element eller hvilken
-        React-komponent som mottar verdiene og eventuelle barn.
-     -->
+    <!-- Setter dokumenttittelen som vises i fanen og kan foreslås ved bokmerking. -->
     <title>GrønnBank brukerstøtte</title>
-  <!--
-      Avslutter dokumenthodet før det synlige innholdet.
-      Skråstreken markerer en sluttagg. Barn som står før den hører til det samsvarende, åpne elementet. Det
-      som kommer etter tilhører det ytre nivået.
-   -->
   </head>
-  <!--
-      Åpner hoveddelen av HTML-dokumentet, der React monteres.
-      Taggen bygger et element. Navnet før egenskapene avgjør hvilket HTML-element eller hvilken
-      React-komponent som mottar verdiene og eventuelle barn.
-   -->
+  <!-- Åpner hoveddelen av HTML-dokumentet, der React monteres. -->
   <body>
-    <!--
-        Oppretter den tomme DOM-beholderen main.jsx finner med getElementById('root').
-        id knytter denne HTML-linjen til getElementById i JavaScript. Elementet er tomt i kilden fordi React
-        legger grensesnittet inn etter lasting.
-     -->
+    <!-- Oppretter den tomme DOM-beholderen main.jsx finner med getElementById('root'). -->
     <div id="root"></div>
-    <!--
-        Laster main.jsx som en JavaScript-modul med støtte for ES-importer, som Vite håndterer.
-        type=module aktiverer modulreglene. src peker på filen som laster komponenten og avhengighetene, og
-        skriptets sluttagg avslutter elementet.
-     -->
+    <!-- Laster main.jsx som en JavaScript-modul med støtte for ES-importer, som Vite håndterer. -->
     <script type="module" src="/src/main.jsx"></script>
-  <!--
-      Avslutter dokumentets body etter monteringspunktet og modulinngangen.
-      Skråstreken markerer en sluttagg. Barn som står før den hører til det samsvarende, åpne elementet. Det
-      som kommer etter tilhører det ytre nivået.
-   -->
   </body>
-<!--
-    Lukker det ytterste html-elementet.
-    Skråstreken markerer en sluttagg. Barn som står før den hører til det samsvarende, åpne elementet. Det
-    som kommer etter tilhører det ytre nivået.
- -->
 </html>

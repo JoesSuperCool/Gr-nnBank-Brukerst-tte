@@ -1,111 +1,35 @@
-﻿/*
- * Den universelle velgeren lar alle elementer bruke samme boksmodell.
- * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
- * elementet. Det avgrenser reglene til riktig komponent.
- */
+﻿/* Den universelle velgeren lar alle elementer bruke samme boksmodell. */
 * {
-    /*
-     * border-box regner padding og kant som del av en oppgitt bredde og høyde.
-     * Med border-box ligger innvendig avstand og kant innenfor deklarert høyde og bredde. Margin kommer utenfor
-     * også med denne boksmodellen.
-     */
+    /* border-box regner padding og kant som del av en oppgitt bredde og høyde. */
     box-sizing: border-box;
-/*
- * Avslutter regelblokken for *.
- * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
- * blokken knyttes til velgeren foran dens egen åpning.
- */
 }
 
-/*
- * Velger body for å sette sidens grunnleggende typografi og farger.
- * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
- * elementet. Det avgrenser reglene til riktig komponent.
- */
+/* Velger body for å sette sidens grunnleggende typografi og farger. */
 body {
-    /*
-     * Fjerner nettleserens standardmarg, slik at sidens bakgrunner når vinduskanten.
-     * Margin ligger utenfor boksen. Med ett mål gjelder det alle sider, med to mål styres vertikale og
-     * horisontale sider parvis, og med tre mål leses topp, sider og bunn.
-     */
+    /* Fjerner nettleserens standardmarg, slik at sidens bakgrunner når vinduskanten. */
     margin: 0;
-    /*
-     * Foretrekker Arial og faller tilbake til nettleserens sans-serif-skrift.
-     * En liste prøves fra venstre mot høyre. inherit tar familiens beregnede verdi fra forelderen, slik at felt
-     * kan bruke samme typografi som teksten rundt.
-     */
+    /* Foretrekker Arial og faller tilbake til nettleserens sans-serif-skrift. */
     font-family: Arial, sans-serif;
-    /*
-     * Setter den lyse, grågrønne bakgrunnen som ligger bak hovedinnholdet.
-     * Bakgrunnen males bak elementets eget innhold. Teksten holdes separat gjennom color, slik at hver av de to
-     * kan endres i aktive tilstander.
-     */
+    /* Setter den lyse, grågrønne bakgrunnen som ligger bak hovedinnholdet. */
     background-color: #f3f5f4;
-    /*
-     * Setter en mørk grønnsvart standardfarge som tekst kan arve.
-     * color påvirker tekst og kan arves av barn uten egen farge. En eksplisitt regel på et barn kan overstyre
-     * den arvede verdien.
-     */
+    /* Setter en mørk grønnsvart standardfarge som tekst kan arve. */
     color: #202b25;
-/*
- * Avslutter regelblokken for body.
- * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
- * blokken knyttes til velgeren foran dens egen åpning.
- */
 }
 
-/*
- * Starter en kommaseparert velgerliste med knapper.
- * Velgeren bestemmer hvilke elementer deklarasjonene gjelder for. Listen kan bygge videre med komma før en
- * åpen klammeparentes, som starter de delte stilene.
- */
+/* Starter en kommaseparert velgerliste med knapper. */
 button,
-/*
- * Tar også med enlinjede input-felt i den samme regelen.
- * Velgeren bestemmer hvilke elementer deklarasjonene gjelder for. Listen kan bygge videre med komma før en
- * åpen klammeparentes, som starter de delte stilene.
- */
+/* Tar også med enlinjede input-felt i den samme regelen. */
 input,
-/*
- * Tar med flerlinjede tekstområder før deklarasjonene begynner.
- * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
- * elementet. Det avgrenser reglene til riktig komponent.
- */
+/* Tar med flerlinjede tekstområder før deklarasjonene begynner. */
 textarea {
-    /*
-     * Lar kontrollene arve forelderens skriftfamilie for å matche sideteksten.
-     * En liste prøves fra venstre mot høyre. inherit tar familiens beregnede verdi fra forelderen, slik at felt
-     * kan bruke samme typografi som teksten rundt.
-     */
+    /* Lar kontrollene arve forelderens skriftfamilie for å matche sideteksten. */
     font-family: inherit;
-    /*
-     * Setter en felles skriftstørrelse på 16 piksler for de tre kontrolltypene.
-     * px angir størrelsen i CSS-piksler. Denne felles verdien gir kontrollene samme utgangspunkt før eventuelle
-     * nyere eller mer spesifikke regler anvendes.
-     */
+    /* Setter en felles skriftstørrelse på 16 piksler for de tre kontrolltypene. */
     font-size: 16px;
-/*
- * Avslutter regelblokken for textarea.
- * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
- * blokken knyttes til velgeren foran dens egen åpning.
- */
 }
 
-/*
- * Velger alle button-elementer på tvers av komponentene.
- * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
- * elementet. Det avgrenser reglene til riktig komponent.
- */
+/* Velger alle button-elementer på tvers av komponentene. */
 button {
-    /*
-     * Viser håndpeker over knapper for å synliggjøre klikkbare kontroller.
-     * Regelen endrer formen på pekeren når den er over elementet. Knappens faktiske handling er fortsatt
-     * definert av HTML eller hendelsesfunksjonen.
-     */
+    /* Viser håndpeker over knapper for å synliggjøre klikkbare kontroller. */
     cursor: pointer;
-/*
- * Avslutter regelblokken for button.
- * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
- * blokken knyttes til velgeren foran dens egen åpning.
- */
 }

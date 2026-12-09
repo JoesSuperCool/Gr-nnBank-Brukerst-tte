@@ -1,68 +1,21 @@
-﻿/*
- * Treffer header-elementet som viser banknavn og systemnavn.
- * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
- * elementet. Det avgrenser reglene til riktig komponent.
- */
+﻿/* Treffer header-elementet som viser banknavn og systemnavn. */
 .header {
-    /*
-     * Fyller toppteksten med den mørkegrønne profilfargen.
-     * Bakgrunnen males bak elementets eget innhold. Teksten holdes separat gjennom color, slik at hver av de to
-     * kan endres i aktive tilstander.
-     */
+    /* Fyller toppteksten med den mørkegrønne profilfargen. */
     background-color: #145438;
-    /*
-     * Setter hvit tekst som overskrift og avsnitt arver.
-     * color påvirker tekst og kan arves av barn uten egen farge. En eksplisitt regel på et barn kan overstyre
-     * den arvede verdien.
-     */
+    /* Setter hvit tekst som overskrift og avsnitt arver. */
     color: white;
-    /*
-     * Legger 25 piksler over og under innholdet og et sideinnrykk på fem prosent.
-     * Padding er innvendig avstand. Ett mål gjelder alle sider, mens to mål leses som vertikal og horisontal
-     * avstand. Den globale boksmodellen regner dette med i en oppgitt bredde.
-     */
+    /* Legger 25 piksler over og under innholdet og et sideinnrykk på fem prosent. */
     padding: 25px 5%;
-/*
- * Avslutter regelblokken for .header.
- * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
- * blokken knyttes til velgeren foran dens egen åpning.
- */
 }
 
-/*
- * Avgrenser regelen til hovedoverskriften i toppteksten.
- * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
- * elementet. Det avgrenser reglene til riktig komponent.
- */
+/* Avgrenser regelen til hovedoverskriften i toppteksten. */
 .header h1 {
-    /*
-     * Fjerner hovedoverskriftens standardmarger på alle fire sider.
-     * Margin ligger utenfor boksen. Med ett mål gjelder det alle sider, med to mål styres vertikale og
-     * horisontale sider parvis, og med tre mål leses topp, sider og bunn.
-     */
+    /* Fjerner hovedoverskriftens standardmarger på alle fire sider. */
     margin: 0;
-/*
- * Avslutter regelblokken for .header h1.
- * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
- * blokken knyttes til velgeren foran dens egen åpning.
- */
 }
 
-/*
- * Velger undertittelen som er skrevet som et avsnitt i toppteksten.
- * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
- * elementet. Det avgrenser reglene til riktig komponent.
- */
+/* Velger undertittelen som er skrevet som et avsnitt i toppteksten. */
 .header p {
-    /*
-     * Setter åtte pikslers toppmarg og null på begge sider og nederst.
-     * Margin ligger utenfor boksen. Med ett mål gjelder det alle sider, med to mål styres vertikale og
-     * horisontale sider parvis, og med tre mål leses topp, sider og bunn.
-     */
+    /* Setter åtte pikslers toppmarg og null på begge sider og nederst. */
     margin: 8px 0 0;
-/*
- * Avslutter regelblokken for .header p.
- * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
- * blokken knyttes til velgeren foran dens egen åpning.
- */
 }

@@ -1,199 +1,65 @@
-﻿/*
- * Treffer form-elementet CaseForm bruker til både oppretting og redigering.
- * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
- * elementet. Det avgrenser reglene til riktig komponent.
- */
+﻿/* Treffer form-elementet CaseForm bruker til både oppretting og redigering. */
 .case-form {
-    /*
-     * Aktiverer flex-layout for skjemaets direkte barn.
-     * Verdien endrer formateringskonteksten til elementets barn. Videre regler for plassering og avstand bruker
-     * derfor aksene eller radene til denne layoutmodellen.
-     */
+    /* Aktiverer flex-layout for skjemaets direkte barn. */
     display: flex;
-    /*
-     * Legger overskrift, etiketter, felt og knapper under hverandre.
-     * Verdien bestemmer hovedaksen i flex-beholderen. Barnas plassering og egenskaper som flex-grow følger
-     * denne aksen.
-     */
+    /* Legger overskrift, etiketter, felt og knapper under hverandre. */
     flex-direction: column;
-    /*
-     * Gir 12 piksler mellom hvert par av naboelementer i kolonnen.
-     * Mellomrommet tilhører beholderen og kommer bare mellom elementene eller radene. Første og siste barn får
-     * ingen ekstra ytterkant fra gap.
-     */
+    /* Gir 12 piksler mellom hvert par av naboelementer i kolonnen. */
     gap: 12px;
-    /*
-     * Legger den hvite skjemaflaten over sidens grågrønne bakgrunn.
-     * Bakgrunnen males bak elementets eget innhold. Teksten holdes separat gjennom color, slik at hver av de to
-     * kan endres i aktive tilstander.
-     */
+    /* Legger den hvite skjemaflaten over sidens grågrønne bakgrunn. */
     background-color: white;
-    /*
-     * Gir 25 piksler mellom skjemainnholdet og rammen.
-     * Padding er innvendig avstand. Ett mål gjelder alle sider, mens to mål leses som vertikal og horisontal
-     * avstand. Den globale boksmodellen regner dette med i en oppgitt bredde.
-     */
+    /* Gir 25 piksler mellom skjemainnholdet og rammen. */
     padding: 25px;
-    /*
-     * Tegner en heltrukken grå ramme på én piksel.
-     * Dette er en kortform for tykkelse, strekstil og farge. Verdien none skjuler kanten, mens en synlig kant
-     * regnes inn i størrelsen med border-box.
-     */
+    /* Tegner en heltrukken grå ramme på én piksel. */
     border: 1px solid #dddddd;
-    /*
-     * Avrunder skjemaets ramme og bakgrunn med åtte pikslers radius.
-     * Radiusen runder kanten og bakgrunnsflaten i hjørnene. Den skaper ingen ekstra marg rundt elementet.
-     */
+    /* Avrunder skjemaets ramme og bakgrunn med åtte pikslers radius. */
     border-radius: 8px;
-    /*
-     * Skiller skjemaet fra saksoversikten med en bunnmarg på 30 piksler.
-     * Bunnmargen legges utenfor boksen og skaper avstand til det neste elementet i dokumentflyten.
-     */
+    /* Skiller skjemaet fra saksoversikten med en bunnmarg på 30 piksler. */
     margin-bottom: 30px;
-/*
- * Avslutter regelblokken for .case-form.
- * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
- * blokken knyttes til velgeren foran dens egen åpning.
- */
 }
 
-/*
- * Treffer overskriften inne i skjemaet.
- * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
- * elementet. Det avgrenser reglene til riktig komponent.
- */
+/* Treffer overskriften inne i skjemaet. */
 .case-form h2 {
-    /*
-     * Fjerner toppmargen, slik at innvendig luft fra skjemaets padding gir avstanden over tittelen.
-     * Denne langsiden påvirker rommet utenfor boksen over elementet, mens innvendig luft og øvrige sider styres
-     * av sine egne regler.
-     */
+    /* Fjerner toppmargen, slik at innvendig luft fra skjemaets padding gir avstanden over tittelen. */
     margin-top: 0;
-/*
- * Avslutter regelblokken for .case-form h2.
- * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
- * blokken knyttes til velgeren foran dens egen åpning.
- */
 }
 
-/*
- * Velger input inne i skjemaet. Kommaet legger neste velger til samme regel.
- * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
- * elementet. Det avgrenser reglene til riktig komponent.
- */
+/* Velger input inne i skjemaet. */
 .case-form input,
-/*
- * Legger textarea inne i skjemaet til den samme regelen.
- * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
- * elementet. Det avgrenser reglene til riktig komponent.
- */
+/* Legger textarea inne i skjemaet til den samme regelen. */
 .case-form textarea {
-    /*
-     * Gir tekstinnholdet 12 piksler innvendig luft til feltets kant.
-     * Padding er innvendig avstand. Ett mål gjelder alle sider, mens to mål leses som vertikal og horisontal
-     * avstand. Den globale boksmodellen regner dette med i en oppgitt bredde.
-     */
+    /* Gir tekstinnholdet 12 piksler innvendig luft til feltets kant. */
     padding: 12px;
-    /*
-     * Tegner en heltrukken, lysegrå kant på én piksel rundt begge felttyper.
-     * Dette er en kortform for tykkelse, strekstil og farge. Verdien none skjuler kanten, mens en synlig kant
-     * regnes inn i størrelsen med border-box.
-     */
+    /* Tegner en heltrukken, lysegrå kant på én piksel rundt begge felttyper. */
     border: 1px solid #cccccc;
-    /*
-     * Avrunder hjørnene på begge felttyper med fem piksler.
-     * Radiusen runder kanten og bakgrunnsflaten i hjørnene. Den skaper ingen ekstra marg rundt elementet.
-     */
+    /* Avrunder hjørnene på begge felttyper med fem piksler. */
     border-radius: 5px;
-/*
- * Avslutter regelblokken for .case-form textarea.
- * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
- * blokken knyttes til velgeren foran dens egen åpning.
- */
 }
 
-/*
- * Avgrenser neste regel til det flerlinjede beskrivelsesfeltet.
- * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
- * elementet. Det avgrenser reglene til riktig komponent.
- */
+/* Avgrenser neste regel til det flerlinjede beskrivelsesfeltet. */
 .case-form textarea {
-    /*
-     * Gir beskrivelsesfeltet minst 100 pikslers høyde fra start.
-     * Dette er en nedre grense, så mer innhold kan øke høyden. Enheten bestemmer om grensen følger
-     * vindushøyden, rotens skriftstørrelse eller et fast pikselmål.
-     */
+    /* Gir beskrivelsesfeltet minst 100 pikslers høyde fra start. */
     min-height: 100px;
-    /*
-     * Lar feltet endres i høyden mens bredden fortsatt følger skjemaet.
-     * vertical gir brukeren mulighet til å endre høyden. Det lar tekstområdet beholde bredden som er bestemt av
-     * skjemalayouten.
-     */
+    /* Lar feltet endres i høyden mens bredden fortsatt følger skjemaet. */
     resize: vertical;
-/*
- * Avslutter regelblokken for .case-form textarea.
- * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
- * blokken knyttes til velgeren foran dens egen åpning.
- */
 }
 
-/*
- * Treffer lagringsknappen og eventuell avbrytknapp inne i skjemaet.
- * Mellomrommet mellom velgerleddene betyr at siste element eller klasse skal ligge inne i det første
- * elementet. Det avgrenser reglene til riktig komponent.
- */
+/* Treffer lagringsknappen og eventuell avbrytknapp inne i skjemaet. */
 .case-form button {
-    /*
-     * Legger mørkegrønn bakgrunn på skjemaknappene.
-     * Bakgrunnen males bak elementets eget innhold. Teksten holdes separat gjennom color, slik at hver av de to
-     * kan endres i aktive tilstander.
-     */
+    /* Legger mørkegrønn bakgrunn på skjemaknappene. */
     background-color: #145438;
-    /*
-     * Gjør knappeteksten hvit mot den grønne bakgrunnen.
-     * color påvirker tekst og kan arves av barn uten egen farge. En eksplisitt regel på et barn kan overstyre
-     * den arvede verdien.
-     */
+    /* Gjør knappeteksten hvit mot den grønne bakgrunnen. */
     color: white;
-    /*
-     * Fjerner nettleserens standardramme på disse knappene.
-     * Dette er en kortform for tykkelse, strekstil og farge. Verdien none skjuler kanten, mens en synlig kant
-     * regnes inn i størrelsen med border-box.
-     */
+    /* Fjerner nettleserens standardramme på disse knappene. */
     border: none;
-    /*
-     * Avrunder knappene med fem pikslers radius, som på tekstfeltene.
-     * Radiusen runder kanten og bakgrunnsflaten i hjørnene. Den skaper ingen ekstra marg rundt elementet.
-     */
+    /* Avrunder knappene med fem pikslers radius, som på tekstfeltene. */
     border-radius: 5px;
-    /*
-     * Gir 12 pikslers innvendig luft på alle sider av knappeteksten.
-     * Padding er innvendig avstand. Ett mål gjelder alle sider, mens to mål leses som vertikal og horisontal
-     * avstand. Den globale boksmodellen regner dette med i en oppgitt bredde.
-     */
+    /* Gir 12 pikslers innvendig luft på alle sider av knappeteksten. */
     padding: 12px;
-/*
- * Avslutter regelblokken for .case-form button.
- * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
- * blokken knyttes til velgeren foran dens egen åpning.
- */
 }
 
-/*
- * Treffer en skjemaknapp når pekeren er over den.
- * Kolonet starter pseudoklassen hover. Den skifter bare mens pekeren møter vilkåret, og den mer spesifikke
- * regelen kan da overstyre grunnfargene.
- */
+/* Treffer en skjemaknapp når pekeren er over den. */
 .case-form button:hover {
-    /*
-     * Bytter til en lysere grønnfarge mens pekeren står over knappen.
-     * Bakgrunnen males bak elementets eget innhold. Teksten holdes separat gjennom color, slik at hver av de to
-     * kan endres i aktive tilstander.
-     */
+    /* Bytter til en lysere grønnfarge mens pekeren står over knappen. */
     background-color: #287a50;
-/*
- * Avslutter regelblokken for .case-form button:hover.
- * Klammeparentesen avgrenser hvilke deklarasjoner som tilhører denne regelen. Deklarasjoner i den neste
- * blokken knyttes til velgeren foran dens egen åpning.
- */
 }
