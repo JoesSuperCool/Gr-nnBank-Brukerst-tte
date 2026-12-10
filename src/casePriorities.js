@@ -1,2 +1,2 @@
 // Eksporterer prioritetene i synkende rang.
-export const casePriorities = ['Høy', 'Middels', 'Lav']
+export const casePriorities = ['Ekstra høy', 'Høy', 'Middels', 'Lav']
